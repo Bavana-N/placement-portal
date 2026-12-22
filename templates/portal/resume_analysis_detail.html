@@ -1,0 +1,391 @@
+{% extends 'base.html' %}
+{% block title %}{{ analysis.original_filename }} | Resume Analysis | PlacePro{% endblock %}
+
+{% block content %}
+<section class="analyzer-result-page">
+
+  <!-- Result Header Banner -->
+  <div class="analyzer-result-hero">
+    <div class="container">
+      <div class="analyzer-result-hero-inner">
+        <div class="analyzer-result-title-block">
+          <div class="analyzer-result-badges">
+            <span class="analyzer-file-badge">{{ analysis.file_type }}</span>
+            <span class="analyzer-source-pill {% if analysis.is_ai_generated %}source-gemini{% else %}source-local{% endif %}">
+              <i class="bi {% if analysis.is_ai_generated %}bi-stars{% else %}bi-cpu{% endif %}"></i>
+              {{ analysis.get_analysis_source_display }}
+            </span>
+            <span class="analyzer-date-pill">
+              <i class="bi bi-calendar3"></i> {{ analysis.created_at|date:"d M Y, h:i A" }}
+            </span>
+          </div>
+
+          <h1>{{ analysis.original_filename }}</h1>
+
+          <p class="analyzer-result-target">
+            {% if analysis.target_job %}
+              {% if analysis.target_job.company.logo %}
+              <img src="{{ analysis.target_job.company.logo.url }}" alt="{{ analysis.target_job.company.name }}" class="analyzer-target-logo">
+              {% endif %}
+              Compared against <strong>{{ analysis.target_job.title }}</strong> at {{ analysis.target_job.company.name }}
+            {% elif analysis.target_role %}
+              Target Role: <strong>{{ analysis.target_role }}</strong>
+            {% else %}
+              Evaluated for <strong>General Placement Readiness</strong>
+            {% endif %}
+            &bull; {{ analysis.word_count }} words analyzed
+          </p>
+
+          <p class="analyzer-engine-status-note">
+            <i class="bi bi-info-circle"></i> {{ analysis.ai_status_note }}
+          </p>
+        </div>
+
+        <div class="analyzer-result-hero-actions">
+          <a href="{% url 'resume_analyzer' %}" class="analyzer-hero-btn-primary">
+            <i class="bi bi-plus-lg"></i> New Analysis
+          </a>
+          <a href="{% url 'dashboard' %}" class="analyzer-hero-btn">
+            <i class="bi bi-grid-1x2"></i> Dashboard
+          </a>
+          <button
+            type="button"
+            class="analyzer-hero-btn-danger"
+            data-bs-toggle="modal"
+            data-bs-target="#deleteAnalysisModal"
+            data-delete-url="{% url 'resume_analysis_delete' analysis.id %}"
+            data-file-name="{{ analysis.original_filename }}"
+          >
+            <i class="bi bi-trash3"></i> Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container analyzer-container">
+
+    <!-- Top Score KPIs -->
+    <div class="analyzer-kpi-grid">
+
+      <!-- Animated Circular ATS Score -->
+      <div class="analyzer-kpi-card analyzer-gauge-card reveal">
+        <div class="analyzer-gauge-wrap" data-score="{{ analysis.ats_score }}">
+          <svg class="analyzer-gauge-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="analyzer-gauge-bg" cx="60" cy="60" r="52"></circle>
+            <circle
+              class="analyzer-gauge-fill {% if analysis.ats_score >= 80 %}gauge-teal{% elif analysis.ats_score >= 60 %}gauge-indigo{% else %}gauge-amber{% endif %}"
+              cx="60" cy="60" r="52"
+              stroke-dasharray="326.73"
+              stroke-dashoffset="326.73"
+            ></circle>
+          </svg>
+          <div class="analyzer-gauge-center">
+            <strong class="analyzer-score-counter" data-target="{{ analysis.ats_score }}">0</strong>
+            <span>/ 100</span>
+          </div>
+        </div>
+        <div class="analyzer-kpi-info">
+          <span class="analyzer-kpi-eyebrow">ATS COMPATIBILITY</span>
+          <h4>{{ analysis.score_label }}</h4>
+          <p>Measures contact completeness, section structure, skills, impact metrics, length, and role alignment.</p>
+        </div>
+      </div>
+
+      <!-- Job Match Score Card -->
+      <div class="analyzer-kpi-card analyzer-match-card reveal">
+        <div class="analyzer-match-header">
+          <div>
+            <span class="analyzer-kpi-eyebrow">ROLE &amp; SKILL MATCH</span>
+            <h2 class="analyzer-match-number">
+              <span class="analyzer-score-counter" data-target="{{ analysis.job_match_score }}">0</span>%
+            </h2>
+          </div>
+          <div class="analyzer-match-icon">
+            <i class="bi bi-bullseye"></i>
+          </div>
+        </div>
+
+        <div class="progress analyzer-match-progress">
+          <div
+            class="progress-bar analyzer-animated-bar"
+            role="progressbar"
+            style="width: 0%"
+            data-target-width="{{ analysis.job_match_score }}%"
+            aria-valuenow="{{ analysis.job_match_score }}"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          ></div>
+        </div>
+
+        <div class="analyzer-match-stats">
+          <span class="match-pill-good">
+            <i class="bi bi-check-circle-fill"></i> {{ analysis.matched_skills|length }} Matched
+          </span>
+          <span class="match-pill-gap">
+            <i class="bi bi-dash-circle-fill"></i> {{ analysis.missing_skills|length }} Missing
+          </span>
+        </div>
+
+        {% if analysis.target_job %}
+        <a href="{% url 'apply_job' analysis.target_job.slug %}" class="analyzer-apply-cta">
+          Apply for {{ analysis.target_job.title }} <i class="bi bi-arrow-right"></i>
+        </a>
+        {% endif %}
+      </div>
+
+      <!-- Executive Summary Card -->
+      <div class="analyzer-kpi-card analyzer-summary-card reveal">
+        <span class="analyzer-kpi-eyebrow">EXECUTIVE SUMMARY</span>
+        <p class="analyzer-summary-text">{{ analysis.summary }}</p>
+        <div class="analyzer-mini-stats">
+          <div>
+            <strong>{{ analysis.technical_skills|length }}</strong>
+            <span>Tech Skills</span>
+          </div>
+          <div>
+            <strong>{{ analysis.soft_skills|length }}</strong>
+            <span>Soft Skills</span>
+          </div>
+          <div>
+            <strong>{{ analysis.word_count }}</strong>
+            <span>Words</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ATS Breakdown Chart + Skills Matrix -->
+    <div class="analyzer-detail-grid">
+
+      <!-- Left: ATS Scoring Breakdown -->
+      <div class="analyzer-panel reveal">
+        <div class="analyzer-panel-header">
+          <div>
+            <h5><i class="bi bi-bar-chart-fill me-2 text-primary-custom"></i>ATS Scoring Breakdown</h5>
+            <p>Transparent point distribution across all 6 evaluation dimensions</p>
+          </div>
+          <span class="badge-soft">{{ analysis.ats_score }} / 100 pts</span>
+        </div>
+
+        <div class="analyzer-breakdown-list">
+          {% for key, item in analysis.ats_breakdown.items %}
+          <div class="analyzer-breakdown-row">
+            <div class="analyzer-breakdown-top">
+              <strong>{{ item.label }}</strong>
+              <span>{{ item.score }} / {{ item.max }} pts</span>
+            </div>
+            <div class="progress analyzer-breakdown-track">
+              <div
+                class="progress-bar analyzer-animated-bar"
+                role="progressbar"
+                style="width: 0%"
+                data-target-width="{% widthratio item.score item.max 100 %}%"
+                aria-valuenow="{{ item.score }}"
+                aria-valuemin="0"
+                aria-valuemax="{{ item.max }}"
+              ></div>
+            </div>
+            <p>{{ item.details }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Right: Skills Detection & Job Gap -->
+      <div class="analyzer-panel reveal">
+        <div class="analyzer-panel-header">
+          <div>
+            <h5><i class="bi bi-cpu-fill me-2 text-primary-custom"></i>Skills &amp; Role Comparison</h5>
+            <p>Detected competencies and target job keyword coverage</p>
+          </div>
+        </div>
+
+        <div class="analyzer-skills-block">
+          <h6>Technical Skills ({{ analysis.technical_skills|length }})</h6>
+          <div class="analyzer-chip-wrap">
+            {% for skill in analysis.technical_skills %}
+            <span class="analyzer-chip chip-tech">{{ skill }}</span>
+            {% empty %}
+            <span class="text-muted small">No standard technical skills detected.</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="analyzer-skills-block">
+          <h6>Soft Skills ({{ analysis.soft_skills|length }})</h6>
+          <div class="analyzer-chip-wrap">
+            {% for skill in analysis.soft_skills %}
+            <span class="analyzer-chip chip-soft">{{ skill }}</span>
+            {% empty %}
+            <span class="text-muted small">No explicit soft skills detected.</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="analyzer-skills-block">
+          <h6>Matched Target Skills ({{ analysis.matched_skills|length }})</h6>
+          <div class="analyzer-chip-wrap">
+            {% for skill in analysis.matched_skills %}
+            <span class="analyzer-chip chip-matched"><i class="bi bi-check2"></i> {{ skill }}</span>
+            {% empty %}
+            <span class="text-muted small">No target skills matched yet.</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="analyzer-skills-block mb-0">
+          <h6>Missing / Recommended Skills ({{ analysis.missing_skills|length }})</h6>
+          <div class="analyzer-chip-wrap">
+            {% for skill in analysis.missing_skills %}
+            <span class="analyzer-chip chip-missing"><i class="bi bi-plus"></i> {{ skill }}</span>
+            {% empty %}
+            <span class="text-success small fw-semibold"><i class="bi bi-check-circle me-1"></i>All target skills matched!</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Strengths, Weaknesses & Improvement Suggestions -->
+    <div class="analyzer-insights-grid">
+
+      <div class="analyzer-insight-card insight-strengths reveal">
+        <div class="analyzer-insight-head">
+          <div class="analyzer-insight-icon"><i class="bi bi-check-circle-fill"></i></div>
+          <h5>Strengths</h5>
+        </div>
+        <ul>
+          {% for item in analysis.strengths %}
+          <li>{{ item }}</li>
+          {% empty %}
+          <li>Your resume was processed successfully; review the suggestions to strengthen key sections.</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="analyzer-insight-card insight-weaknesses reveal">
+        <div class="analyzer-insight-head">
+          <div class="analyzer-insight-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+          <h5>Weaknesses &amp; Gaps</h5>
+        </div>
+        <ul>
+          {% for item in analysis.weaknesses %}
+          <li>{{ item }}</li>
+          {% empty %}
+          <li>No major structural weaknesses detected.</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="analyzer-insight-card insight-suggestions reveal">
+        <div class="analyzer-insight-head">
+          <div class="analyzer-insight-icon"><i class="bi bi-lightbulb-fill"></i></div>
+          <h5>Improvement Suggestions</h5>
+        </div>
+        <ol>
+          {% for item in analysis.suggestions %}
+          <li>{{ item }}</li>
+          {% empty %}
+          <li>Tailor bullet points with quantified impact for each job you apply to.</li>
+          {% endfor %}
+        </ol>
+      </div>
+
+    </div>
+
+    <!-- Previous Analyses Strip -->
+    {% if history %}
+    <div class="analyzer-panel mt-4 reveal">
+      <div class="analyzer-panel-header">
+        <div>
+          <h5><i class="bi bi-clock-history me-2 text-primary-custom"></i>Recent Resume Analyses</h5>
+          <p>Switch to any of your saved reports</p>
+        </div>
+        <a href="{% url 'resume_analyzer' %}" class="student-view-link">Upload Another →</a>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table student-results-table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Resume</th>
+              <th>Target</th>
+              <th>ATS Score</th>
+              <th>Job Match</th>
+              <th>Engine</th>
+              <th>Date</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in history %}
+            <tr class="{% if item.id == analysis.id %}table-active{% endif %}">
+              <td>
+                <span class="analyzer-file-badge me-1">{{ item.file_type }}</span>
+                <strong>{{ item.original_filename|truncatechars:28 }}</strong>
+              </td>
+              <td>
+                {% if item.target_job %}{{ item.target_job.title }}{% elif item.target_role %}{{ item.target_role }}{% else %}General Readiness{% endif %}
+              </td>
+              <td><strong>{{ item.ats_score }}/100</strong></td>
+              <td>{{ item.job_match_score }}%</td>
+              <td>
+                <span class="analyzer-source-pill {% if item.is_ai_generated %}source-gemini{% else %}source-local{% endif %}">
+                  {% if item.is_ai_generated %}Gemini AI{% else %}Local Fallback{% endif %}
+                </span>
+              </td>
+              <td>{{ item.created_at|date:"d M Y" }}</td>
+              <td class="text-end">
+                <a href="{% url 'resume_analysis_detail' item.id %}" class="student-view-link me-2">Open</a>
+                <button
+                  type="button"
+                  class="analyzer-delete-trigger"
+                  data-bs-toggle="modal"
+                  data-bs-target="#deleteAnalysisModal"
+                  data-delete-url="{% url 'resume_analysis_delete' item.id %}"
+                  data-file-name="{{ item.original_filename }}"
+                  title="Delete analysis"
+                >
+                  <i class="bi bi-trash3"></i>
+                </button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteAnalysisModal" tabindex="-1" aria-labelledby="deleteAnalysisModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content analyzer-modal">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold" id="deleteAnalysisModalLabel">Delete Resume Analysis</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-0">
+        <p class="text-muted mb-0">
+          Are you sure you want to delete the analysis report for <strong id="deleteModalFileName">this resume</strong>? This action cannot be undone.
+        </p>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <form method="post" id="deleteAnalysisForm" action="">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash3 me-1"></i> Delete
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

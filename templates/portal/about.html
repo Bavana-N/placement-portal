@@ -1,114 +1,433 @@
 {% extends 'base.html' %}
+{% load static %}
+
 {% block title %}About Us | PlacePro{% endblock %}
+
 {% block content %}
-<section class="section-pad">
-  <div class="container">
-    <div class="text-center mb-5 reveal">
-      <h1 class="section-title">About <span class="gradient-text">PlacePro</span></h1>
-      <p class="section-subtitle">Empowering students to build successful careers through meaningful placements</p>
-    </div>
 
-    <div class="row g-4 mb-5 reveal">
-      <div class="col-md-6">
-        <div class="card-premium p-4 h-100">
-          <i class="bi bi-bullseye" style="font-size:2rem;color:var(--primary-3);"></i>
-          <h4 class="fw-bold mt-3">Our Mission</h4>
-          <p class="text-muted mb-0">To bridge the gap between talented students and top companies by providing a transparent, dynamic, and efficient placement platform that empowers every student to find the right career opportunity.</p>
-        </div>
-      </div>
-      <div class="col-md-6">
-        <div class="card-premium p-4 h-100">
-          <i class="bi bi-eye" style="font-size:2rem;color:var(--primary-3);"></i>
-          <h4 class="fw-bold mt-3">Our Vision</h4>
-          <p class="text-muted mb-0">To become India's most trusted placement ecosystem, where every student — regardless of background — has equal access to quality job opportunities and career growth.</p>
-        </div>
-      </div>
-    </div>
+<section class="pp-about">
+    <!-- ABOUT INTRODUCTION -->
+    <section class="pp-about-intro">
+        <div class="container text-center">
+            <span class="pp-section-label">
+                GET TO KNOW US
+            </span>
 
-    <div class="row g-4 mb-5 reveal">
-      <div class="col-6 col-md-3">
-        <div class="card-premium text-center p-4">
-          <h3 class="fw-bold text-primary-custom"><span class="counter" data-target="{{ total_companies|default:250 }}" data-suffix="+">0</span></h3>
-          <p class="text-muted small mb-0">Companies</p>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="card-premium text-center p-4">
-          <h3 class="fw-bold text-primary-custom"><span class="counter" data-target="{{ total_jobs|default:1200 }}" data-suffix="+">0</span></h3>
-          <p class="text-muted small mb-0">Jobs Posted</p>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="card-premium text-center p-4">
-          <h3 class="fw-bold text-primary-custom"><span class="counter" data-target="{{ placed_students|default:850 }}" data-suffix="+">0</span></h3>
-          <p class="text-muted small mb-0">Placed Students</p>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="card-premium text-center p-4">
-          <h3 class="fw-bold text-primary-custom"><span class="counter" data-target="{{ placement_rate|default:95 }}" data-suffix="%">0</span></h3>
-          <p class="text-muted small mb-0">Placement Rate</p>
-        </div>
-      </div>
-    </div>
+            <h1>
+                About <span>PlacePro</span>
+            </h1>
 
-    <h2 class="section-title text-center reveal">Why Choose <span class="gradient-text">Us</span></h2>
-    <div class="row g-4 mb-5 reveal">
-      <div class="col-md-4">
-        <div class="card-premium p-4 h-100 text-center">
-          <i class="bi bi-shield-check" style="font-size:2rem;color:var(--primary-3);"></i>
-          <h6 class="fw-bold mt-3">Verified Opportunities</h6>
-          <p class="text-muted small mb-0">Every job listing is reviewed before it goes live.</p>
+            <p>
+                PlacePro is a student placement platform designed to
+                connect students with career opportunities. We help
+                students explore companies, discover jobs and take
+                confident steps towards their professional future.
+            </p>
         </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card-premium p-4 h-100 text-center">
-          <i class="bi bi-lightning-charge" style="font-size:2rem;color:var(--primary-3);"></i>
-          <h6 class="fw-bold mt-3">Fast Applications</h6>
-          <p class="text-muted small mb-0">Apply to multiple jobs in just a few clicks.</p>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card-premium p-4 h-100 text-center">
-          <i class="bi bi-graph-up-arrow" style="font-size:2rem;color:var(--primary-3);"></i>
-          <h6 class="fw-bold mt-3">Track Progress</h6>
-          <p class="text-muted small mb-0">Real-time dashboard for all your applications.</p>
-        </div>
-      </div>
-    </div>
+    </section>
+    <!-- STATISTICS -->
+    <section class="pp-stats-wrapper">
+        <div class="container">
 
-    <h2 class="section-title text-center reveal">Frequently Asked <span class="gradient-text">Questions</span></h2>
-    <div class="row justify-content-center reveal">
-      <div class="col-lg-8">
-        <div class="accordion" id="faqAccordion">
-          <div class="accordion-item rounded-premium mb-3 overflow-hidden shadow-premium border-0">
-            <h2 class="accordion-header">
-              <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Is PlacePro free for students?</button>
-            </h2>
-            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-              <div class="accordion-body text-muted">Yes, PlacePro is completely free for students to register, browse jobs, and apply.</div>
+            <div class="pp-stats-panel">
+
+                <div class="pp-stats-heading">
+                    <span>OUR IMPACT</span>
+                    <h2>PlacePro <span>By The Numbers</span></h2>
+                    <p>Growing opportunities and building career connections.</p>
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-6 col-lg-3">
+                        <div class="pp-stat-item stat-blue">
+                            <div class="pp-stat-icon">
+                                <i class="bi bi-buildings-fill"></i>
+                            </div>
+                            <h3>
+                                <span class="counter" data-target="{{ total_companies }}" data-suffix="+">0</span>
+                            </h3>
+                            <p>Registered Companies</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-3">
+                        <div class="pp-stat-item stat-green">
+                            <div class="pp-stat-icon">
+                                <i class="bi bi-briefcase-fill"></i>
+                            </div>
+                            <h3>
+                                <span class="counter" data-target="{{ total_jobs }}" data-suffix="+">0</span>
+                            </h3>
+                            <p>Active Job Posts</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-3">
+                        <div class="pp-stat-item stat-purple">
+                            <div class="pp-stat-icon">
+                                <i class="bi bi-mortarboard-fill"></i>
+                            </div>
+                            <h3>
+                                <span class="counter" data-target="{{ placed_students }}" data-suffix="+">0</span>
+                            </h3>
+                            <p>Placed Students</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-3">
+                        <div class="pp-stat-item stat-orange">
+                            <div class="pp-stat-icon">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </div>
+                            <h3>
+                                <span class="counter" data-target="{{ placement_rate }}" data-suffix="%">0</span>
+                            </h3>
+                            <p>Placement Rate</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="pp-stats-note">
+                    <i class="bi bi-arrow-repeat"></i>
+                    Statistics are calculated from platform records.
+                </div>
+
             </div>
-          </div>
-          <div class="accordion-item rounded-premium mb-3 overflow-hidden shadow-premium border-0">
-            <h2 class="accordion-header">
-              <button class="accordion-button fw-semibold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">How do I apply for a job?</button>
-            </h2>
-            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-              <div class="accordion-body text-muted">Simply create an account, browse the Opportunities page, and click Apply Now on any listing.</div>
-            </div>
-          </div>
-          <div class="accordion-item rounded-premium mb-3 overflow-hidden shadow-premium border-0">
-            <h2 class="accordion-header">
-              <button class="accordion-button fw-semibold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Can I track my application status?</button>
-            </h2>
-            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-              <div class="accordion-body text-muted">Yes, your personal dashboard shows the live status of every application you submit.</div>
-            </div>
-          </div>
         </div>
-      </div>
-    </div>
+    </section>
 
-  </div>
+
+    <!-- MISSION AND VISION -->
+    <section class="pp-purpose-section" id="our-mission">
+        <div class="container">
+
+            <div class="pp-section-heading">
+                <span>WHO WE ARE</span>
+                <h2>More Than Just a <span>Placement Portal</span></h2>
+                <p>
+                    We believe every student deserves an opportunity
+                    to discover their potential and build a successful future.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-6">
+                    <div class="pp-purpose-card pp-mission">
+                        <div class="pp-purpose-number">01</div>
+
+                        <div class="pp-purpose-icon">
+                            <i class="bi bi-bullseye"></i>
+                        </div>
+
+                        <span>OUR MISSION</span>
+
+                        <h3>Creating Opportunities. Empowering Students.</h3>
+
+                        <p>
+                            To bridge the gap between talented students
+                            and companies through an accessible and
+                            transparent placement platform that makes
+                            job discovery and applications easier.
+                        </p>
+
+                        <div class="pp-purpose-line"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="pp-purpose-card pp-vision">
+                        <div class="pp-purpose-number">02</div>
+
+                        <div class="pp-purpose-icon">
+                            <i class="bi bi-eye-fill"></i>
+                        </div>
+
+                        <span>OUR VISION</span>
+
+                        <h3>A Future Where Every Talent Gets Recognized.</h3>
+
+                        <p>
+                            To build a trusted placement ecosystem
+                            where students from every background can
+                            access quality career opportunities and
+                            grow with confidence.
+                        </p>
+
+                        <div class="pp-purpose-line"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PLACEMENT JOURNEY -->
+    <section class="pp-journey-section">
+        <div class="container">
+
+            <div class="pp-section-heading">
+                <span>YOUR PATH TO SUCCESS</span>
+                <h2>From Campus to <span>Career</span></h2>
+                <p>
+                    A simple journey to help you move closer to your dream job.
+                </p>
+            </div>
+
+            <div class="pp-journey-grid">
+
+                <div class="pp-journey-step">
+                    <div class="pp-journey-icon journey-one">
+                        <i class="bi bi-person-plus-fill"></i>
+                        <span>01</span>
+                    </div>
+                    <h4>Create Account</h4>
+                    <p>Register and become part of the PlacePro community.</p>
+                </div>
+
+                <div class="pp-journey-step">
+                    <div class="pp-journey-icon journey-two">
+                        <i class="bi bi-person-vcard-fill"></i>
+                        <span>02</span>
+                    </div>
+                    <h4>Build Your Profile</h4>
+                    <p>Showcase your education, skills and achievements.</p>
+                </div>
+
+                <div class="pp-journey-step">
+                    <div class="pp-journey-icon journey-three">
+                        <i class="bi bi-search"></i>
+                        <span>03</span>
+                    </div>
+                    <h4>Explore & Apply</h4>
+                    <p>Discover job opportunities matching your interests.</p>
+                </div>
+
+                <div class="pp-journey-step">
+                    <div class="pp-journey-icon journey-four">
+                        <i class="bi bi-chat-square-text-fill"></i>
+                        <span>04</span>
+                    </div>
+                    <h4>Attend Interviews</h4>
+                    <p>Prepare yourself and take the next career step.</p>
+                </div>
+
+                <div class="pp-journey-step">
+                    <div class="pp-journey-icon journey-five">
+                        <i class="bi bi-trophy-fill"></i>
+                        <span>05</span>
+                    </div>
+                    <h4>Achieve Success</h4>
+                    <p>Move forward towards your professional goals.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="pp-features-section">
+        <div class="container">
+
+            <div class="pp-section-heading">
+                <span>WHY PLACEPRO?</span>
+                <h2>Everything You Need to <span>Move Forward</span></h2>
+                <p>
+                    Useful tools and features to support your placement preparation.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-5">
+                    <div class="pp-feature-main">
+                        <div class="pp-feature-main-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <span>01 / TRUST & TRANSPARENCY</span>
+
+                        <h3>Discover Opportunities With Confidence.</h3>
+
+                        <p>
+                            Explore company profiles and job listings
+                            through one convenient platform.
+                        </p>
+
+                        <div class="pp-feature-decoration">
+                            <i class="bi bi-patch-check-fill"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+                            <div class="pp-feature-card">
+                                <div class="pp-feature-icon feature-blue">
+                                    <i class="bi bi-lightning-charge-fill"></i>
+                                </div>
+                                <h4>Easy Applications</h4>
+                                <p>Apply for available opportunities with ease.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="pp-feature-card">
+                                <div class="pp-feature-icon feature-purple">
+                                    <i class="bi bi-bar-chart-fill"></i>
+                                </div>
+                                <h4>Progress Tracking</h4>
+                                <p>Follow your job application status through your dashboard.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="pp-feature-card">
+                                <div class="pp-feature-icon feature-orange">
+                                    <i class="bi bi-journal-check"></i>
+                                </div>
+                                <h4>Aptitude Preparation</h4>
+                                <p>Practice aptitude tests and improve your skills.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="pp-feature-card">
+                                <div class="pp-feature-icon feature-green">
+                                    <i class="bi bi-file-earmark-person-fill"></i>
+                                </div>
+                                <h4>Resume Assistance</h4>
+                                <p>Analyze your resume and identify areas to improve.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="pp-faq-section">
+        <div class="container">
+
+            <div class="pp-section-heading">
+                <span>NEED HELP?</span>
+                <h2>Frequently Asked <span>Questions</span></h2>
+                <p>Everything you need to know about PlacePro.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+
+                    <div class="accordion pp-faq" id="faqAccordion">
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1">
+                                    Is PlacePro free for students?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, students can register, explore
+                                    opportunities and apply for jobs
+                                    through PlacePro for free.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq2">
+                                    How can I apply for job opportunities?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Create your student account, complete
+                                    your profile, browse the Opportunities
+                                    section and select Apply Now.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq3">
+                                    Can I track my application status?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, you can monitor the status of
+                                    your submitted applications through
+                                    your student dashboard.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq4">
+                                    Does PlacePro provide aptitude tests?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, students can use the Aptitude
+                                    Tests section to practice and
+                                    evaluate their preparation.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="pp-cta-section">
+        <div class="container">
+            <div class="pp-cta-content">
+
+                <div class="pp-cta-decoration">
+                    <i class="bi bi-rocket-takeoff-fill"></i>
+                </div>
+
+                <span>YOUR FUTURE IS WAITING</span>
+
+                <h2>Ready to Take the Next Step?</h2>
+
+                <p>
+                    Discover new opportunities, build your skills
+                    and move closer to your dream career with PlacePro.
+                </p>
+
+                <a href="{% url 'opportunities' %}" class="pp-cta-btn">
+                    Explore Opportunities
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
 </section>
+
 {% endblock %}

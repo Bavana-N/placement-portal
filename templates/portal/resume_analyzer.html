@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+{% block title %}AI Resume Analyzer | PlacePro{% endblock %}
+
+{% block content %}
+<section class="analyzer-page">
+
+  <!-- Page Hero -->
+  <div class="analyzer-hero">
+    <div class="container">
+      <div class="analyzer-hero-inner">
+        <div>
+          <span class="analyzer-eyebrow">
+            <i class="bi bi-stars"></i> AI CAREER ASSISTANT
+          </span>
+          <h1>AI Resume <span class="analyzer-accent">Analyzer</span></h1>
+          <p>
+            Upload your PDF or Word resume to get an instant 0–100 ATS compatibility score,
+            skill gap breakdown, and role-tailored improvement suggestions.
+          </p>
+        </div>
+        <div class="analyzer-hero-actions">
+          <a href="{% url 'dashboard' %}" class="analyzer-hero-btn">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container analyzer-container">
+    <div class="analyzer-layout">
+
+      <!-- Left: Upload & Job Target Form -->
+      <div class="analyzer-main-card reveal">
+        <div class="analyzer-card-heading">
+          <div class="analyzer-heading-icon">
+            <i class="bi bi-file-earmark-medical"></i>
+          </div>
+          <div>
+            <h4>Analyze Your Resume</h4>
+            <p>Supports PDF and DOCX files up to 5 MB. Powered by Google Gemini AI with local ATS fallback.</p>
+          </div>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" id="resumeAnalyzerForm" novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+          <div class="alert alert-danger analyzer-error-alert" role="alert">
+            <i class="bi bi-exclamation-octagon-fill me-2"></i>
+            <div>{{ form.non_field_errors }}</div>
+          </div>
+          {% endif %}
+
+          <!-- Drag & Drop Zone -->
+          <div class="analyzer-field-group">
+            <label class="analyzer-label" for="{{ form.resume_file.id_for_label }}">
+              1. Upload Resume <span>(PDF or DOCX, max 5 MB)</span>
+            </label>
+
+            <div class="analyzer-dropzone" id="resumeDropzone" tabindex="0" role="button" aria-label="Upload resume file">
+              <div class="analyzer-dropzone-icon">
+                <i class="bi bi-cloud-arrow-up"></i>
+              </div>
+              <h5>Drag &amp; drop your resume here</h5>
+              <p>or click to browse from your computer (.pdf, .docx)</p>
+              <span class="analyzer-browse-pill">
+                <i class="bi bi-folder2-open"></i> Choose File
+              </span>
+              <div class="analyzer-native-input">
+                {{ form.resume_file }}
+              </div>
+              <div class="analyzer-selected-file d-none" id="selectedFileChip">
+                <i class="bi bi-file-earmark-check-fill"></i>
+                <span id="selectedFileName"></span>
+                <small id="selectedFileSize"></small>
+                <button type="button" class="analyzer-clear-file" id="clearSelectedFile" title="Remove file">
+                  <i class="bi bi-x"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="text-danger small mt-2 d-none" id="clientFileError"></div>
+            {% for error in form.resume_file.errors %}
+            <div class="text-danger small mt-2">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          {% if profile.resume %}
+          <div class="analyzer-profile-resume-box" id="profileResumeToggleBox">
+            <div class="form-check d-flex align-items-center gap-2 m-0">
+              {{ form.use_profile_resume }}
+              <label class="form-check-label analyzer-profile-label" for="{{ form.use_profile_resume.id_for_label }}">
+                <strong>Use my saved profile resume instead</strong>
+                <span>Currently uploaded in your profile</span>
+              </label>
+            </div>
+            <a href="{{ profile.resume.url }}" target="_blank" rel="noopener noreferrer" class="analyzer-profile-preview">
+              <i class="bi bi-box-arrow-up-right"></i> Preview
+            </a>
+          </div>
+          {% endif %}
+
+          <!-- Target Job / Role -->
+          <div class="analyzer-divider"></div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="analyzer-label" for="{{ form.target_job.id_for_label }}">
+                2. Compare with PlacePro Job <span>(Optional)</span>
+              </label>
+              {{ form.target_job }}
+            </div>
+
+            <div class="col-md-6">
+              <label class="analyzer-label" for="{{ form.target_role.id_for_label }}">
+                Target Role Title <span>(Optional)</span>
+              </label>
+              {{ form.target_role }}
+            </div>
+
+            <div class="col-12">
+              <label class="analyzer-label" for="{{ form.job_description.id_for_label }}">
+                3. Custom Job Description / Required Skills <span>(Optional)</span>
+              </label>
+              {{ form.job_description }}
+            </div>
+          </div>
+
+          <!-- Upload & Analysis Progress Indicator -->
+          <div class="analyzer-loading-panel d-none" id="analyzerLoadingPanel" aria-live="polite">
+            <div class="analyzer-loading-top">
+              <div class="analyzer-spinner" aria-hidden="true"></div>
+              <div>
+                <h6 id="analyzerLoadingTitle">Uploading &amp; extracting resume text...</h6>
+                <p id="analyzerLoadingSubtitle">Validating file format and checking ATS structure.</p>
+              </div>
+              <span class="analyzer-progress-pct" id="analyzerProgressPct">15%</span>
+            </div>
+            <div class="progress analyzer-progress-track">
+              <div class="progress-bar analyzer-progress-bar" id="analyzerProgressBar" role="progressbar" style="width: 15%" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+          </div>
+
+          <div class="analyzer-submit-row">
+            <span class="analyzer-privacy-hint">
+              <i class="bi bi-shield-lock-fill"></i>
+              Your resume is private to your account.
+            </span>
+            <button type="submit" class="analyzer-submit-btn" id="analyzeSubmitBtn">
+              <i class="bi bi-stars"></i>
+              <span>Run Resume Analysis</span>
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: ATS Rubric & Recent History -->
+      <aside class="analyzer-sidebar">
+
+        <div class="analyzer-side-card reveal">
+          <div class="analyzer-side-heading">
+            <i class="bi bi-sliders"></i>
+            <h5>Transparent ATS Scoring</h5>
+          </div>
+          <p class="analyzer-side-sub">Every resume is evaluated across 6 placement-ready dimensions (100 points total):</p>
+          <ul class="analyzer-rubric-list">
+            <li><span>Contact &amp; Profile Links</span><strong>15 pts</strong></li>
+            <li><span>Standard ATS Sections</span><strong>25 pts</strong></li>
+            <li><span>Technical &amp; Soft Skills</span><strong>25 pts</strong></li>
+            <li><span>Action Verbs &amp; Metrics</span><strong>15 pts</strong></li>
+            <li><span>Length &amp; Readability</span><strong>10 pts</strong></li>
+            <li><span>Target Role Alignment</span><strong>10 pts</strong></li>
+          </ul>
+          <div class="analyzer-engine-note">
+            <i class="bi bi-cpu"></i>
+            <span>Uses Google Gemini AI when configured, with automatic local rule-based fallback.</span>
+          </div>
+        </div>
+
+        <div class="analyzer-side-card reveal">
+          <div class="analyzer-side-heading">
+            <i class="bi bi-clock-history"></i>
+            <h5>Analysis History</h5>
+          </div>
+
+          {% if analyses %}
+          <div class="analyzer-history-list">
+            {% for item in analyses %}
+            <div class="analyzer-history-item">
+              <div class="analyzer-history-top">
+                <div class="analyzer-history-title">
+                  <span class="analyzer-file-badge">{{ item.file_type }}</span>
+                  <a href="{% url 'resume_analysis_detail' item.id %}">
+                    {{ item.original_filename|truncatechars:24 }}
+                  </a>
+                </div>
+                <span class="analyzer-score-pill {% if item.ats_score >= 80 %}score-high{% elif item.ats_score >= 60 %}score-mid{% else %}score-low{% endif %}">
+                  {{ item.ats_score }}%
+                </span>
+              </div>
+
+              <div class="analyzer-history-meta">
+                <span>
+                  {% if item.target_job %}
+                    {{ item.target_job.title }}
+                  {% elif item.target_role %}
+                    {{ item.target_role }}
+                  {% else %}
+                    General Readiness
+                  {% endif %}
+                </span>
+                <span>&bull; {{ item.created_at|date:"d M Y" }}</span>
+              </div>
+
+              <div class="analyzer-history-footer">
+                <span class="analyzer-source-pill {% if item.is_ai_generated %}source-gemini{% else %}source-local{% endif %}">
+                  <i class="bi {% if item.is_ai_generated %}bi-stars{% else %}bi-cpu{% endif %}"></i>
+                  {% if item.is_ai_generated %}Gemini AI{% else %}Local Fallback{% endif %}
+                </span>
+
+                <div class="analyzer-history-actions">
+                  <a href="{% url 'resume_analysis_detail' item.id %}" class="analyzer-view-link">
+                    View <i class="bi bi-arrow-right"></i>
+                  </a>
+                  <button
+                    type="button"
+                    class="analyzer-delete-trigger"
+                    data-bs-toggle="modal"
+                    data-bs-target="#deleteAnalysisModal"
+                    data-delete-url="{% url 'resume_analysis_delete' item.id %}"
+                    data-file-name="{{ item.original_filename }}"
+                    title="Delete analysis"
+                  >
+                    <i class="bi bi-trash3"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="analyzer-history-empty">
+            <i class="bi bi-file-earmark-text"></i>
+            <p>No analyses yet. Upload your first resume on the left to view your score and history.</p>
+          </div>
+          {% endif %}
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteAnalysisModal" tabindex="-1" aria-labelledby="deleteAnalysisModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content analyzer-modal">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold" id="deleteAnalysisModalLabel">Delete Resume Analysis</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-0">
+        <p class="text-muted mb-0">
+          Are you sure you want to delete the analysis report for <strong id="deleteModalFileName">this resume</strong>? This action cannot be undone.
+        </p>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <form method="post" id="deleteAnalysisForm" action="">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash3 me-1"></i> Delete
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

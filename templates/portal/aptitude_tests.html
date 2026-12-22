@@ -1,39 +1,92 @@
-{% extends 'base.html' %}
-{% block title %}Aptitude Tests | PlacePro{% endblock %}
-{% block content %}
-<section class="section-pad">
-  <div class="container">
-    <div class="text-center mb-5 reveal">
-      <h1 class="section-title">Aptitude <span class="gradient-text">Tests</span></h1>
-      <p class="section-subtitle">Practice tests to improve your skills</p>
-    </div>
-    <div class="row g-4 reveal">
-      {% for test in tests %}
-      <div class="col-md-6 col-lg-4">
-        <div class="card-premium p-4 h-100">
-          <div class="stat-icon-dash mb-3"><i class="bi bi-journal-check"></i></div>
-          <h5 class="fw-bold">{{ test.title }}</h5>
-          <div class="d-flex gap-3 text-muted small mb-2">
-            <span><i class="bi bi-list-ol"></i> {{ test.total_questions }} Questions</span>
-            <span><i class="bi bi-clock"></i> {{ test.duration_minutes }} Min</span>
-          </div>
-          <span class="badge-soft mb-3 d-inline-block">{{ test.get_difficulty_display }}</span>
-          <br>
 
-          <a href="{% url 'aptitude_test_detail' test.id %}" class="btn btn-gradient w-100">
-            Start Test
-          </a>
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Aptitude Tests | PlacePro{% endblock %}
+
+{% block content %}
+<section class="aptitude-page section-pad">
+    <div class="container">
+
+        <!-- Page Header -->
+        <div class="aptitude-header mb-5">
+            <span class="aptitude-eyebrow">
+                <i class="bi bi-mortarboard-fill"></i>
+                SKILL DEVELOPMENT
+            </span>
+
+            <h1>
+                Improve Your <span class="gradient-text">Aptitude Skills</span>
+            </h1>
+
+            <p>
+                Practice regularly, improve your problem-solving skills,
+                and prepare confidently for campus placements.
+            </p>
         </div>
-      </div>
-      {% empty %}
-      <div class="col-12">
-        <div class="empty-state">
-          <div class="empty-icon"><i class="bi bi-journal-x"></i></div>
-          <h5>No tests available yet</h5>
+
+        <!-- Test Cards -->
+        <div class="row g-4">
+            {% for test in tests %}
+            <div class="col-md-6 col-lg-4">
+                <div class="aptitude-card h-100">
+
+                    <div class="aptitude-card-top">
+                        <div class="aptitude-icon">
+                            <i class="bi bi-journal-check"></i>
+                        </div>
+
+                        <span class="aptitude-difficulty">
+                            {{ test.get_difficulty_display }}
+                        </span>
+                    </div>
+
+                    <h5>{{ test.title }}</h5>
+
+                    <p class="aptitude-description">
+                        Test your knowledge and improve your placement
+                        preparation with this practice assessment.
+                    </p>
+
+                    <div class="aptitude-info">
+                        <div>
+                            <i class="bi bi-list-ol"></i>
+                            <span>{{ test.total_questions }} Questions</span>
+                        </div>
+
+                        <div>
+                            <i class="bi bi-clock"></i>
+                            <span>{{ test.duration_minutes }} Minutes</span>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'aptitude_test_detail' test.id %}"
+                       class="aptitude-start-btn">
+                        Start Test
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+            {% empty %}
+            <div class="col-12">
+                <div class="aptitude-empty">
+                    <div class="aptitude-empty-icon">
+                        <i class="bi bi-journal-x"></i>
+                    </div>
+
+                    <h5>No Tests Available Yet</h5>
+
+                    <p>
+                        New aptitude tests will be added soon.
+                        Please check again later.
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
         </div>
-      </div>
-      {% endfor %}
+
     </div>
-  </div>
 </section>
 {% endblock %}

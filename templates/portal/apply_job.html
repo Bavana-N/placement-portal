@@ -1,65 +1,174 @@
+
 {% extends 'base.html' %}
 {% block title %}Apply | {{ job.title }} | PlacePro{% endblock %}
-{% block content %}
-<section class="section-pad">
-  <div class="container">
-    <div class="row g-4 justify-content-center">
-      <div class="col-lg-4">
-        <div class="card-premium p-4">
-          <div class="company-logo-badge mb-3">{{ job.company.name|slice:":1" }}</div>
-          <h5 class="fw-bold">{{ job.title }}</h5>
-          <p class="text-muted mb-3">{{ job.company.name }}</p>
-          <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
-            <li><i class="bi bi-geo-alt"></i> {{ job.location }}</li>
-            <li><i class="bi bi-briefcase"></i> {{ job.get_job_type_display }}</li>
-            <li><i class="bi bi-clock-history"></i> {{ job.experience }}</li>
-            <li><i class="bi bi-cash-stack"></i> {{ job.package_display }}</li>
-            <li><i class="bi bi-mortarboard"></i> {{ job.eligibility }}</li>
-          </ul>
-          <hr>
-          <p class="text-muted small">{{ job.description }}</p>
-        </div>
-      </div>
 
-      <div class="col-lg-6">
-        <div class="card-premium p-4">
-          <h5 class="fw-bold mb-4">Application Form</h5>
-          {% if already_applied %}
-          <div class="empty-state">
-            <div class="empty-icon"><i class="bi bi-check-circle"></i></div>
-            <h5>You've already applied</h5>
-            <p class="text-muted">We'll notify you once there's an update on your application.</p>
-            <a href="{% url 'dashboard' %}" class="btn btn-gradient mt-2">Go to Dashboard</a>
-          </div>
-          {% else %}
-          <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
-            {% csrf_token %}
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Full Name</label>
-              {{ form.full_name }}
-            </div>
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Email Address</label>
-              {{ form.email }}
-            </div>
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Phone Number</label>
-              {{ form.phone }}
-            </div>
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Resume (PDF/DOC)</label>
-              {{ form.resume }}
-            </div>
-            <div class="mb-4">
-              <label class="form-label fw-semibold">Cover Letter (optional)</label>
-              {{ form.cover_letter }}
-            </div>
-            <button type="submit" class="btn btn-gradient w-100 py-2">Submit Application</button>
-          </form>
-          {% endif %}
-        </div>
-      </div>
+{% block content %}
+<section class="apply-page">
+
+    <!-- Page Header -->
+    <div class="apply-page-header">
+        <span class="apply-eyebrow">TAKE THE NEXT STEP</span>
+        <h1>Apply for Your <span>Dream Job</span></h1>
+        <p>Complete your application and take one step closer to your career goals.</p>
     </div>
-  </div>
+
+    <div class="apply-container">
+        <div class="apply-layout">
+
+            <!-- Job Information -->
+            <aside class="apply-job-card reveal">
+                <div class="apply-company-logo">
+                    {% if job.company.logo %}
+                    <img src="{{ job.company.logo.url }}" alt="{{ job.company.name }} Logo">
+                    {% else %}
+                    {{ job.company.name|slice:":1" }}
+                    {% endif %}
+                </div>
+
+                <span class="apply-job-label">JOB DETAILS</span>
+                <h3>{{ job.title }}</h3>
+                <p class="apply-company-name">{{ job.company.name }}</p>
+
+                <div class="apply-job-meta">
+                    <div>
+                        <i class="bi bi-geo-alt"></i>
+                        <span>{{ job.location }}</span>
+                    </div>
+                    <div>
+                        <i class="bi bi-briefcase"></i>
+                        <span>{{ job.get_job_type_display }}</span>
+                    </div>
+                    <div>
+                        <i class="bi bi-clock-history"></i>
+                        <span>{{ job.experience }}</span>
+                    </div>
+                    <div>
+                        <i class="bi bi-cash-stack"></i>
+                        <span>{{ job.package_display }}</span>
+                    </div>
+                    <div>
+                        <i class="bi bi-mortarboard"></i>
+                        <span>{{ job.eligibility }}</span>
+                    </div>
+                </div>
+
+                <div class="apply-job-description">
+                    <h5>About This Opportunity</h5>
+                    <p>{{ job.description }}</p>
+                </div>
+
+                <div class="apply-info-note">
+                    <i class="bi bi-info-circle"></i>
+                    <p>Review the job details carefully before submitting your application.</p>
+                </div>
+
+                <a href="{% url 'resume_analyzer' %}?job={{ job.id }}" class="apply-match-btn">
+                    <i class="bi bi-stars"></i>
+                    Check Resume Match for This Role
+                </a>
+            </aside>
+
+            <!-- Application Form -->
+            <div class="apply-form-card">
+                <div class="apply-form-heading">
+                    <div class="apply-form-icon">
+                        <i class="bi bi-file-earmark-person"></i>
+                    </div>
+                    <div>
+                        <h3>Application Form</h3>
+                        <p>Enter your details to apply for this position.</p>
+                    </div>
+                </div>
+
+                {% if already_applied %}
+
+                <div class="apply-already-state">
+                    <div class="apply-success-icon">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+                    <h4>Application Already Submitted!</h4>
+                    <p>You have already applied for this job. We'll notify you once there's an update on your application.</p>
+                    <a href="{% url 'dashboard' %}" class="apply-submit-btn">
+                        Go to Dashboard <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                {% else %}
+
+                <form method="post" enctype="multipart/form-data"
+                      class="apply-form" novalidate>
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="apply-error-box">
+                        {{ form.non_field_errors }}
+                    </div>
+                    {% endif %}
+
+                    <div class="apply-field">
+                        <label for="{{ form.full_name.id_for_label }}">Full Name</label>
+                        {{ form.full_name }}
+                        {% for error in form.full_name.errors %}
+                        <small class="apply-field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="apply-field">
+                        <label for="{{ form.email.id_for_label }}">Email Address</label>
+                        {{ form.email }}
+                        {% for error in form.email.errors %}
+                        <small class="apply-field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="apply-field">
+                        <label for="{{ form.phone.id_for_label }}">Phone Number</label>
+                        {{ form.phone }}
+                        {% for error in form.phone.errors %}
+                        <small class="apply-field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="apply-field">
+                        <label for="{{ form.resume.id_for_label }}">Resume</label>
+                        <div class="apply-upload-box">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                            <div>
+                                <strong>Upload your resume</strong>
+                                <p>Choose your resume file using the button below.</p>
+                            </div>
+                            {{ form.resume }}
+                        </div>
+                        {% for error in form.resume.errors %}
+                        <small class="apply-field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="apply-field">
+                        <label for="{{ form.cover_letter.id_for_label }}">
+                            Cover Letter <span>(Optional)</span>
+                        </label>
+                        {{ form.cover_letter }}
+                        {% for error in form.cover_letter.errors %}
+                        <small class="apply-field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="apply-privacy-note">
+                        <i class="bi bi-shield-check"></i>
+                        Your application details will be submitted securely.
+                    </div>
+
+                    <button type="submit" class="apply-submit-btn">
+                        Submit Application
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </form>
+
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
 </section>
 {% endblock %}

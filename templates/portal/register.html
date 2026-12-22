@@ -1,45 +1,160 @@
 {% extends 'base.html' %}
+{% load static %}
+
 {% block title %}Register | PlacePro{% endblock %}
+
 {% block content %}
-<section class="container section-pad">
-  <div class="row justify-content-center">
-    <div class="col-lg-6">
-      <div class="auth-card">
-        <h3 class="fw-bold mb-1">Create Your Account</h3>
-        <p class="text-muted mb-4">Join PlacePro and start your placement journey today.</p>
-        <form method="post" class="needs-validation" novalidate>
-          {% csrf_token %}
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="form-label fw-semibold">First Name</label>
-              {{ form.first_name }}
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fw-semibold">Last Name</label>
-              {{ form.last_name }}
-            </div>
-            <div class="col-12">
-              <label class="form-label fw-semibold">Username</label>
-              {{ form.username }}
-            </div>
-            <div class="col-12">
-              <label class="form-label fw-semibold">Email Address</label>
-              {{ form.email }}
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fw-semibold">Password</label>
-              {{ form.password1 }}
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fw-semibold">Confirm Password</label>
-              {{ form.password2 }}
-            </div>
+<section class="register-page">
+  <div class="register-wrapper">
+
+    <!-- Left Branding Section -->
+    <div class="register-brand-panel">
+      <div class="register-brand-content">
+        <div class="register-logo">
+          <i class="bi bi-mortarboard-fill"></i>
+          <span>PlacePro</span>
+        </div>
+
+        <div class="register-welcome">
+          <span class="register-tag">START YOUR JOURNEY</span>
+          <h1>Build Your Future With PlacePro</h1>
+          <p>
+            Create your account and discover career opportunities,
+            connect with companies, and move closer to your dream job.
+          </p>
+
+          <div class="register-benefit">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Explore job opportunities</span>
           </div>
-          <button type="submit" class="btn btn-gradient w-100 py-2 mt-4">Create Account</button>
-        </form>
-        <p class="text-center text-muted small mt-4 mb-0">Already have an account? <a href="{% url 'login' %}" class="fw-semibold text-primary-custom">Login here</a></p>
+
+          <div class="register-benefit">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Manage your applications</span>
+          </div>
+
+          <div class="register-benefit">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Track your placement journey</span>
+          </div>
+        </div>
+
+        <p class="register-brand-footer">
+          Your career journey starts here.
+        </p>
       </div>
     </div>
+
+    <!-- Right Registration Form -->
+    <div class="register-form-panel">
+      <div class="register-form-content">
+
+        <div class="register-mobile-logo">
+          <i class="bi bi-mortarboard-fill"></i>
+          <span>PlacePro</span>
+        </div>
+
+        <div class="register-heading">
+          <span class="register-tag">JOIN PLACEPRO</span>
+          <h2>Create Your Account</h2>
+          <p>Enter your details to get started.</p>
+        </div>
+
+        <form method="post" class="needs-validation" novalidate>
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+          <div class="alert alert-danger py-2 small mb-3" role="alert">
+            {{ form.non_field_errors }}
+          </div>
+          {% endif %}
+
+          <div class="register-fields">
+
+            <div class="register-input-group">
+              <label>First Name</label>
+              {{ form.first_name }}
+              {% if form.first_name.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.first_name.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="register-input-group">
+              <label>Last Name</label>
+              {{ form.last_name }}
+              {% if form.last_name.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.last_name.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="register-input-group">
+              <label>Email Address</label>
+              {{ form.email }}
+              {% if form.email.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.email.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="register-input-group">
+              <label>Username</label>
+              {{ form.username }}
+
+              {% if form.username.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.username.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="register-input-group">
+              <label>Password</label>
+              {{ form.password1 }}
+
+              {% if form.password1.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.password1.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+            <div class="register-input-group">
+              <label>Confirm Password</label>
+              {{ form.password2 }}
+
+              {% if form.password2.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.password2.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+          </div>
+
+          <button type="submit" class="register-submit-btn">
+            Create Account
+            <i class="bi bi-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="register-login-link">
+          Already have an account?
+          <a href="{% url 'login' %}">Login here</a>
+        </div>
+
+        <div class="register-security">
+          <i class="bi bi-shield-lock-fill"></i>
+          Your information is securely handled.
+        </div>
+
+      </div>
+    </div>
+
   </div>
 </section>
 {% endblock %}

@@ -1,0 +1,147 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard | PlacePro{% endblock %}
+
+{% block content %}
+
+<div class="container py-5 admin-dashboard">
+
+    <div class="admin-dashboard-header mb-4">
+        <div>
+            <span class="admin-eyebrow">PLACEPRO ADMINISTRATION</span>
+            <h2>Admin Dashboard</h2>
+            <p>Manage your university placement activities.</p>
+        </div>
+        <div class="admin-welcome">
+            <i class="bi bi-person-circle"></i>
+            Welcome, {{ request.user.username }}
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-6 col-lg">
+            <div class="admin-stat-card">
+                <i class="bi bi-people-fill"></i>
+                <h3>{{ total_students }}</h3>
+                <p>Total Students</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg">
+            <div class="admin-stat-card">
+                <i class="bi bi-building"></i>
+                <h3>{{ total_companies }}</h3>
+                <p>Total Companies</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg">
+            <div class="admin-stat-card">
+                <i class="bi bi-briefcase-fill"></i>
+                <h3>{{ total_jobs }}</h3>
+                <p>Total Jobs</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg">
+            <div class="admin-stat-card">
+                <i class="bi bi-file-earmark-text"></i>
+                <h3>{{ total_applications }}</h3>
+                <p>Applications</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg">
+            <div class="admin-stat-card">
+                <i class="bi bi-megaphone-fill"></i>
+                <h3>{{ total_announcements }}</h3>
+                <p>Announcements</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="admin-section-card mb-4">
+        <h4>Quick Actions</h4>
+        <p>Manage placement information using the administration panel.</p>
+
+        <div class="d-flex flex-wrap gap-3">
+            <a href="/admin/" class="btn btn-primary">
+                <i class="bi bi-gear-fill me-2"></i>
+                Open Admin Panel
+            </a>
+
+            <a href="{% url 'opportunities' %}" class="btn btn-outline-primary">
+                <i class="bi bi-briefcase me-2"></i>
+                View Jobs
+            </a>
+
+            <a href="{% url 'companies' %}" class="btn btn-outline-primary">
+                <i class="bi bi-building me-2"></i>
+                View Companies
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent Jobs -->
+    <div class="admin-section-card mb-4">
+        <h4>Recently Added Jobs</h4>
+
+        {% for job in recent_jobs %}
+            <div class="admin-list-item">
+                <div class="admin-list-main">
+                    <div class="admin-list-logo">
+                        {% if job.company.logo %}
+                        <img src="{{ job.company.logo.url }}" alt="{{ job.company.name }} Logo">
+                        {% else %}
+                        {{ job.company.name|slice:":1" }}
+                        {% endif %}
+                    </div>
+                    <div>
+                        <strong>{{ job.title }}</strong>
+                        <p>{{ job.company.name }} &bull; {{ job.location }}</p>
+                    </div>
+                </div>
+                <span class="admin-list-label">{{ job.get_job_type_display }}</span>
+            </div>
+        {% empty %}
+            <p>No jobs have been added yet.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Recent Applications -->
+    <div class="admin-section-card">
+        <h4>Recent Applications</h4>
+
+        {% for application in recent_applications %}
+            <div class="admin-list-item">
+                <div class="admin-list-main">
+                    <div class="admin-list-logo">
+                        {% if application.job.company.logo %}
+                        <img src="{{ application.job.company.logo.url }}" alt="{{ application.job.company.name }} Logo">
+                        {% else %}
+                        {{ application.job.company.name|slice:":1" }}
+                        {% endif %}
+                    </div>
+                    <div>
+                        <strong>{{ application.full_name|default:application.applicant.username }}</strong>
+                        <p>{{ application.job.title }} &bull; {{ application.job.company.name }}</p>
+                    </div>
+                </div>
+                <span class="admin-list-label">
+                    {{ application.get_status_display }}
+                </span>
+            </div>
+        {% empty %}
+            <p>No applications have been received yet.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

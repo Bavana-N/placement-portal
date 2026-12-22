@@ -1,8 +1,29 @@
+# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# Environment secrets
 .env
+.env.*
+
+# Database files and backups
 db.sqlite3
+db_backup.sqlite3
+data_backup.json
+data_backup_utf8.json
+
+# Django static files
 staticfiles/
+
+# Private uploaded files
+media/resumes/
+media/profile_pics/
+media/analyzed_resumes/
+
+# Editor files
+.vscode/
+
+# System files
 .DS_Store

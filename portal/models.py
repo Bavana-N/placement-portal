@@ -227,6 +227,10 @@ class AptitudeAttempt(models.Model):
             return 0
         return round((self.score / self.total_marks) * 100, 2)
 
+    @property
+    def wrong_count(self):
+        return max(0, self.total_marks - self.score)
+
     def __str__(self):
         return f"{self.student.username} - {self.test.title}"
 
@@ -272,3 +276,76 @@ class Profile(models.Model):
 
     def __str__(self):
         return self.user.username
+
+
+# ---------------------------------------------------------------------------
+# RESUME ANALYSIS
+# ---------------------------------------------------------------------------
+class ResumeAnalysis(models.Model):
+    SOURCE_CHOICES = [
+        ('GEMINI', 'Google Gemini AI'),
+        ('LOCAL', 'Local Rule-Based Fallback'),
+    ]
+
+    student = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='resume_analyses',
+    )
+    resume_file = models.FileField(upload_to='analyzed_resumes/')
+    original_filename = models.CharField(max_length=255)
+    file_type = models.CharField(max_length=10)
+    target_job = models.ForeignKey(
+        Job,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='resume_analyses',
+    )
+    target_role = models.CharField(max_length=150, blank=True)
+    job_description = models.TextField(blank=True)
+    extracted_text = models.TextField(blank=True)
+    word_count = models.PositiveIntegerField(default=0)
+
+    ats_score = models.PositiveIntegerField(default=0)
+    job_match_score = models.PositiveIntegerField(default=0)
+    ats_breakdown = models.JSONField(default=dict, blank=True)
+
+    technical_skills = models.JSONField(default=list, blank=True)
+    soft_skills = models.JSONField(default=list, blank=True)
+    matched_skills = models.JSONField(default=list, blank=True)
+    missing_skills = models.JSONField(default=list, blank=True)
+
+    strengths = models.JSONField(default=list, blank=True)
+    weaknesses = models.JSONField(default=list, blank=True)
+    suggestions = models.JSONField(default=list, blank=True)
+    summary = models.TextField(blank=True)
+
+    analysis_source = models.CharField(
+        max_length=10,
+        choices=SOURCE_CHOICES,
+        default='LOCAL',
+    )
+    ai_status_note = models.CharField(max_length=255, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name_plural = 'Resume Analyses'
+
+    def __str__(self):
+        return f"{self.student.username} - {self.original_filename} ({self.ats_score}%)"
+
+    @property
+    def is_ai_generated(self):
+        return self.analysis_source == 'GEMINI'
+
+    @property
+    def score_label(self):
+        if self.ats_score >= 80:
+            return 'Excellent'
+        if self.ats_score >= 60:
+            return 'Good'
+        if self.ats_score >= 40:
+            return 'Needs Improvement'
+        return 'Needs Major Work'

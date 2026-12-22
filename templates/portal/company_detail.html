@@ -1,90 +1,228 @@
+
 {% extends 'base.html' %}
+
 {% block title %}{{ company.name }} | PlacePro{% endblock %}
+
 {% block content %}
 
-<section class="py-5" style="background: var(--gradient-main);">
-  <div class="container">
-    <div class="d-flex flex-wrap align-items-center gap-4 text-white">
-      <div class="company-logo-badge bg-white" style="width:80px;height:80px;font-size:2rem; overflow:hidden;">
-        {% if company.logo %}
-        <img src="{{ company.logo.url }}" alt="{{ company.name }} Logo"
-          style="width:100%;height:100%;object-fit:contain;">
-        {% else %}
-        {{ company.name|slice:":1" }}
-        {% endif %}
-      </div>
-      <div>
-        <h2 class="fw-bold mb-1">{{ company.name }}</h2>
-        <p class="mb-1 opacity-90">{{ company.get_industry_display }} &bull; {{ company.location }}</p>
-        <span class="rating-star bg-white rounded-pill px-3 py-1"><i class="bi bi-star-fill"></i> {{ company.rating }}
-          reviews</span>
-      </div>
+<section class="company-detail-hero">
+    <div class="container">
+        <div class="company-detail-heading">
+
+            <div class="company-detail-logo">
+                {% if company.logo %}
+                <img src="{{ company.logo.url }}" alt="{{ company.name }} Logo">
+                {% else %}
+                <span>{{ company.name|slice:":1" }}</span>
+                {% endif %}
+            </div>
+
+            <div class="company-detail-title">
+                <span class="company-detail-eyebrow">
+                    <i class="bi bi-patch-check-fill"></i> RECRUITING PARTNER
+                </span>
+
+                <h1>{{ company.name }}</h1>
+
+                <p>
+                    <i class="bi bi-briefcase"></i>
+                    {{ company.get_industry_display }}
+                    <span class="company-hero-separator">•</span>
+                    <i class="bi bi-geo-alt"></i>
+                    {{ company.location }}
+                </p>
+
+                <span class="company-detail-rating">
+                    <i class="bi bi-star-fill"></i>
+                    {{ company.rating }} Reviews
+                </span>
+            </div>
+
+        </div>
     </div>
-  </div>
 </section>
 
-<section class="section-pad">
-  <div class="container">
-    <div class="row g-4">
-      <div class="col-lg-8">
-        <div class="card-premium p-4 mb-4">
-          <div class="row text-center g-3">
-            <div class="col-3">
-              <div class="fw-bold">{{ company.founded_year|default:"—" }}</div>
-              <div class="text-muted small">Founded</div>
-            </div>
-            <div class="col-3">
-              <div class="fw-bold">{{ company.employee_count|default:"—" }}</div>
-              <div class="text-muted small">Employees</div>
-            </div>
-            <div class="col-3">
-              <div class="fw-bold">{{ company.get_industry_display }}</div>
-              <div class="text-muted small">Industry</div>
-            </div>
-            <div class="col-3">
-              <div class="fw-bold">{{ jobs.count }}</div>
-              <div class="text-muted small">Open Jobs</div>
-            </div>
-          </div>
-        </div>
+<section class="company-detail-page section-pad">
+    <div class="container">
 
-        <div class="card-premium p-4 mb-4">
-          <h5 class="fw-bold mb-3">About {{ company.name }}</h5>
-          <p class="text-muted">{{ company.about|default:"No description available yet." }}</p>
-          {% if company.website %}
-          <a href="{{ company.website }}" target="_blank" class="text-primary-custom fw-semibold"><i
-              class="bi bi-globe"></i> Visit Website</a>
-          {% endif %}
-        </div>
+        <div class="row g-4">
 
-        <div class="card-premium p-4">
-          <h5 class="fw-bold mb-3">Open Jobs ({{ jobs.count }})</h5>
-          {% for job in jobs %}
-          <div class="d-flex justify-content-between align-items-center border-bottom py-3">
-            <div>
-              <h6 class="fw-bold mb-1">{{ job.title }}</h6>
-              <p class="text-muted small mb-0">{{ job.location }} &bull; {{ job.get_job_type_display }} &bull; {{
-                job.experience }}</p>
+            <!-- Main Content -->
+            <div class="col-lg-8">
+
+                <!-- Company Statistics -->
+                <div class="company-detail-stats-card">
+                    <div class="row g-3">
+
+                        <div class="col-6 col-md-3">
+                            <div class="company-detail-stat">
+                                <div class="company-stat-icon">
+                                    <i class="bi bi-calendar-event"></i>
+                                </div>
+                                <h5>{{ company.founded_year|default:"—" }}</h5>
+                                <p>Founded</p>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="company-detail-stat">
+                                <div class="company-stat-icon">
+                                    <i class="bi bi-people"></i>
+                                </div>
+                                <h5>{{ company.employee_count|default:"—" }}</h5>
+                                <p>Employees</p>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="company-detail-stat">
+                                <div class="company-stat-icon">
+                                    <i class="bi bi-buildings"></i>
+                                </div>
+                                <h5>{{ company.get_industry_display }}</h5>
+                                <p>Industry</p>
+                            </div>
+                        </div>
+
+                        <div class="col-6 col-md-3">
+                            <div class="company-detail-stat">
+                                <div class="company-stat-icon">
+                                    <i class="bi bi-briefcase"></i>
+                                </div>
+                                <h5>{{ jobs.count }}</h5>
+                                <p>Open Jobs</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- About Company -->
+                <div class="company-detail-content-card">
+                    <div class="company-detail-section-title">
+                        <div class="company-section-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <div>
+                            <h4>About {{ company.name }}</h4>
+                            <p>Get to know the company</p>
+                        </div>
+                    </div>
+
+                    <p class="company-about-text">
+                        {{ company.about|default:"No description available yet." }}
+                    </p>
+
+                    {% if company.website %}
+                    <a href="{{ company.website }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="company-website-link">
+                        <i class="bi bi-globe"></i>
+                        Visit Official Website
+                        <i class="bi bi-box-arrow-up-right"></i>
+                    </a>
+                    {% endif %}
+                </div>
+
+                <!-- Open Jobs -->
+                <div class="company-detail-content-card">
+
+                    <div class="company-detail-section-title">
+                        <div class="company-section-icon">
+                            <i class="bi bi-briefcase"></i>
+                        </div>
+                        <div>
+                            <h4>Current Job Openings</h4>
+                            <p>Explore available opportunities at {{ company.name }}</p>
+                        </div>
+                        <span class="company-open-job-badge">
+                            {{ jobs.count }} Jobs
+                        </span>
+                    </div>
+
+                    <div class="company-open-jobs-list">
+                        {% for job in jobs %}
+
+                        <div class="company-open-job-item">
+                            <div class="company-open-job-info">
+                                <h5>{{ job.title }}</h5>
+
+                                <div class="company-job-meta">
+                                    <span>
+                                        <i class="bi bi-geo-alt"></i>
+                                        {{ job.location }}
+                                    </span>
+
+                                    <span>
+                                        <i class="bi bi-clock"></i>
+                                        {{ job.get_job_type_display }}
+                                    </span>
+
+                                    <span>
+                                        <i class="bi bi-bar-chart"></i>
+                                        {{ job.experience }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <a href="{% url 'apply_job' job.slug %}"
+                               class="company-job-apply-btn">
+                                Apply Now
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        {% empty %}
+
+                        <div class="company-jobs-empty">
+                            <i class="bi bi-briefcase"></i>
+                            <h5>No Open Jobs Right Now</h5>
+                            <p>There are currently no available openings at this company. Please check again later.</p>
+                        </div>
+
+                        {% endfor %}
+                    </div>
+
+                </div>
             </div>
-            <a href="{% url 'apply_job' job.slug %}" class="btn btn-gradient btn-sm">Apply Now</a>
-          </div>
-          {% empty %}
-          <div class="empty-state">
-            <div class="empty-icon"><i class="bi bi-briefcase"></i></div>
-            <h6>No open jobs right now</h6>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
 
-      <div class="col-lg-4">
-        <div class="card-premium p-4">
-          <h6 class="fw-bold mb-3">Quick Actions</h6>
-          <a href="{% url 'opportunities' %}" class="btn btn-outline-gradient w-100 mb-2">Browse All Jobs</a>
-          <a href="{% url 'companies' %}" class="btn btn-light w-100">Back to Companies</a>
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+
+                <div class="company-detail-sidebar">
+                    <div class="company-sidebar-icon">
+                        <i class="bi bi-lightning-charge"></i>
+                    </div>
+
+                    <h4>Quick Actions</h4>
+                    <p>Continue exploring career opportunities through PlacePro.</p>
+
+                    <a href="{% url 'opportunities' %}"
+                       class="company-sidebar-primary-btn">
+                        <i class="bi bi-search"></i>
+                        Browse All Jobs
+                    </a>
+
+                    <a href="{% url 'companies' %}"
+                       class="company-sidebar-secondary-btn">
+                        <i class="bi bi-arrow-left"></i>
+                        Back to Companies
+                    </a>
+                </div>
+
+                <div class="company-sidebar-note">
+                    <i class="bi bi-info-circle"></i>
+                    <div>
+                        <h6>Stay Updated</h6>
+                        <p>Visit PlacePro regularly to discover new job opportunities and recruitment updates.</p>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
-      </div>
     </div>
-  </div>
 </section>
+
 {% endblock %}

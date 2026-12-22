@@ -1,8 +1,8 @@
 from django.contrib import admin
 from .models import (
     Company, Job, Application, Announcement,
-    AptitudeTest, ContactMessage,Profile,
-    AptitudeQuestion, AptitudeAttempt
+    AptitudeTest, ContactMessage, Profile,
+    AptitudeQuestion, AptitudeAttempt, ResumeAnalysis
 )
 
 
@@ -37,23 +37,12 @@ class AnnouncementAdmin(admin.ModelAdmin):
     list_display = ('title', 'is_important', 'posted_on')
     list_filter = ('is_important',)
     search_fields = ('title',)
-
-
-@admin.register(AptitudeTest)
-class AptitudeTestAdmin(admin.ModelAdmin):
-    list_display = ('title', 'category', 'difficulty', 'total_questions', 'duration_minutes', 'is_active')
-    list_filter = ('category', 'difficulty', 'is_active')
-    search_fields = ('title',)
-
-
 @admin.register(ContactMessage)
 class ContactMessageAdmin(admin.ModelAdmin):
     list_display = ('name', 'email', 'subject', 'is_read', 'sent_on')
     list_filter = ('is_read', 'sent_on')
     search_fields = ('name', 'email', 'subject')
     list_editable = ('is_read',)
-
-
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
     list_display = ('user', 'college', 'course', 'graduation_year')
@@ -73,7 +62,6 @@ class AptitudeTestAdminWithQuestions(admin.ModelAdmin):
 
 
 # Replace the existing AptitudeTest admin registration
-admin.site.unregister(AptitudeTest)
 admin.site.register(AptitudeTest, AptitudeTestAdminWithQuestions)
 
 
@@ -87,4 +75,21 @@ class AptitudeAttemptAdmin(admin.ModelAdmin):
     readonly_fields = (
         'student', 'test', 'score', 'total_marks',
         'answers', 'attempted_on'
+    )
+
+
+@admin.register(ResumeAnalysis)
+class ResumeAnalysisAdmin(admin.ModelAdmin):
+    list_display = (
+        'student', 'original_filename', 'file_type',
+        'ats_score', 'job_match_score', 'analysis_source', 'created_at'
+    )
+    list_filter = ('analysis_source', 'file_type', 'created_at')
+    search_fields = ('student__username', 'original_filename', 'target_role')
+    readonly_fields = (
+        'student', 'original_filename', 'file_type', 'word_count',
+        'ats_score', 'job_match_score', 'ats_breakdown',
+        'technical_skills', 'soft_skills', 'matched_skills', 'missing_skills',
+        'strengths', 'weaknesses', 'suggestions', 'summary',
+        'analysis_source', 'ai_status_note', 'created_at'
     )

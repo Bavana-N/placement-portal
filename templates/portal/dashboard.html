@@ -1,200 +1,404 @@
+
 {% extends 'base.html' %}
-{% block title %}Dashboard | PlacePro{% endblock %}
+{% block title %}Student Dashboard | PlacePro{% endblock %}
+
 {% block content %}
-<div class="dashboard-layout">
-  <aside class="sidebar">
-    <a href="{% url 'dashboard' %}" class="sidebar-link active"><i class="bi bi-speedometer2"></i> Dashboard</a>
-    <a href="{% url 'profile' %}" class="sidebar-link"><i class="bi bi-person"></i> My Profile</a>
-    <a href="{% url 'dashboard' %}" class="sidebar-link"><i class="bi bi-file-earmark-text"></i> My Applications</a>
-    <a href="{% url 'aptitude_tests' %}" class="sidebar-link"><i class="bi bi-journal-check"></i> Aptitude Tests</a>
-    <a href="{% url 'announcements' %}" class="sidebar-link"><i class="bi bi-megaphone"></i> Announcements</a>
-    <a href="{% url 'opportunities' %}" class="sidebar-link"><i class="bi bi-bookmark"></i> Browse Jobs</a>
-    <a href="{% url 'logout' %}" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Logout</a>
-  </aside>
+<div class="student-dashboard">
 
-  <main class="dashboard-main">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <div>
-        <h3 class="fw-bold mb-1">Dashboard</h3>
-        <p class="text-muted mb-0">Welcome back, {{ request.user.first_name|default:request.user.username }}! Here's
-          what's happening with your placement journey.</p>
-      </div>
-    </div>
-
-    <div class="row g-3 mb-4">
-      <div class="col-6 col-md-3">
-        <div class="stat-card-dash d-flex align-items-center gap-3">
-          <div class="stat-icon-dash"><i class="bi bi-send"></i></div>
-          <div>
-            <h5 class="fw-bold mb-0">{{ total_applications }}</h5>
-            <div class="text-muted small">Total Applied</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="stat-card-dash d-flex align-items-center gap-3">
-          <div class="stat-icon-dash"><i class="bi bi-star"></i></div>
-          <div>
-            <h5 class="fw-bold mb-0">{{ shortlisted_count }}</h5>
-            <div class="text-muted small">Shortlisted</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="stat-card-dash d-flex align-items-center gap-3">
-          <div class="stat-icon-dash"><i class="bi bi-journal-check"></i></div>
-          <div>
-            <h5 class="fw-bold mb-0">{{ upcoming_tests|length }}</h5>
-            <div class="text-muted small">Tests Available</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="stat-card-dash d-flex align-items-center gap-3">
-          <div class="stat-icon-dash"><i class="bi bi-trophy"></i></div>
-          <div>
-            <h5 class="fw-bold mb-0">{{ selected_count }}</h5>
-            <div class="text-muted small">Selected</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="row g-4">
-      <div class="col-lg-7">
-        <div class="card-premium p-4 mb-4">
-          <h6 class="fw-bold mb-3">Recent Applications</h6>
-          {% for app in applications %}
-          <div class="d-flex justify-content-between align-items-center border-bottom py-2">
-            <div class="d-flex gap-3 align-items-center">
-              <div class="company-logo-badge" style="width:40px;height:40px;font-size:1rem;">{{app.job.company.name|slice:":1" }}</div>
-              <div>
-                <div class="fw-semibold small">{{ app.job.title }}</div>
-                <div class="text-muted small">{{ app.job.company.name }} &bull; {{ app.applied_on|timesince }} ago</div>
-              </div>
-            </div>
-            <span
-              class="badge-soft {% if app.status == 'SELECTED' %}badge-success-soft{% elif app.status == 'REJECTED' %}badge-important{% endif %}">{{app.get_status_display }}</span>
-          </div>
-          {% empty %}
-          <div class="empty-state">
-            <div class="empty-icon"><i class="bi bi-file-earmark-text"></i></div>
-            <h6>No applications yet</h6>
-            <a href="{% url 'opportunities' %}" class="btn btn-gradient btn-sm mt-2">Browse Jobs</a>
-          </div>
-          {% endfor %}
+    <!-- Sidebar -->
+    <aside class="student-sidebar">
+        <div class="student-sidebar-brand">
+            <i class="bi bi-mortarboard-fill"></i>
+            <span>PlacePro</span>
         </div>
 
-        <div class="card-premium p-4">
-          <h6 class="fw-bold mb-3">Latest Jobs For You</h6>
-          {% for job in latest_jobs %}
-          <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+        <p class="sidebar-heading">MAIN MENU</p>
+
+        <a href="{% url 'dashboard' %}" class="student-nav-link active">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'profile' %}" class="student-nav-link">
+            <i class="bi bi-person"></i>
+            <span>My Profile</span>
+        </a>
+
+        <a href="{% url 'my_applications' %}" class="student-nav-link">
+            <i class="bi bi-file-earmark-text"></i>
+            <span>My Applications</span>
+        </a>
+
+        <a href="{% url 'aptitude_tests' %}" class="student-nav-link">
+            <i class="bi bi-journal-check"></i>
+            <span>Aptitude Tests</span>
+        </a>
+
+        <a href="{% url 'resume_analyzer' %}" class="student-nav-link">
+            <i class="bi bi-stars"></i>
+            <span>Resume Analyzer</span>
+        </a>
+
+        <a href="{% url 'announcements' %}" class="student-nav-link">
+            <i class="bi bi-megaphone"></i>
+            <span>Announcements</span>
+        </a>
+
+        <a href="{% url 'opportunities' %}" class="student-nav-link">
+            <i class="bi bi-briefcase"></i>
+            <span>Browse Jobs</span>
+        </a>
+
+        {% if request.user.is_staff %}
+        <a href="{% url 'admin_dashboard' %}" class="student-nav-link">
+            <i class="bi bi-shield-lock"></i>
+            <span>Admin Panel</span>
+        </a>
+        {% endif %}
+
+        <div class="student-sidebar-bottom">
+            <a href="{% url 'logout' %}" class="student-nav-link logout-link">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="student-dashboard-main">
+
+        <!-- Welcome Header -->
+        <div class="student-welcome-header">
             <div>
-              <div class="fw-semibold small">{{ job.title }}</div>
-              <div class="text-muted small">{{ job.company.name }} &bull; {{ job.location }}</div>
+                <span class="dashboard-eyebrow">STUDENT OVERVIEW</span>
+                <h2>Welcome back, {{ request.user.first_name|default:request.user.username }}!</h2>
+                <p>Track your applications and stay updated on your placement journey.</p>
             </div>
-            <a href="{% url 'apply_job' job.slug %}" class="btn btn-outline-gradient btn-sm">Apply</a>
-          </div>
-          {% empty %}
-          <p class="text-muted small mb-0">No jobs available right now.</p>
-          {% endfor %}
-        </div>
-      </div>
-
-      <div class="container my-4">
-        <h3 class="mb-3">My Aptitude Performance</h3>
-
-        <div class="row g-3 mb-4">
-          <div class="col-md-6">
-            <div class="card p-3">
-              <h6>Tests Attended</h6>
-              <h2>{{ total_tests_attended }}</h2>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'resume_analyzer' %}" class="dashboard-secondary-btn">
+                    <i class="bi bi-stars"></i> Analyze Resume
+                </a>
+                <a href="{% url 'opportunities' %}" class="dashboard-primary-btn">
+                    <i class="bi bi-search"></i> Explore Jobs
+                </a>
             </div>
-          </div>
+        </div>
 
-          <div class="col-md-6">
-            <div class="card p-3">
-              <h6>Best Percentage</h6>
-              <h2>{{ aptitude_best_score }}%</h2>
+        <!-- Statistics -->
+        <div class="student-stats-grid">
+
+            <div class="student-stat-card">
+                <div class="student-stat-icon stat-blue">
+                    <i class="bi bi-send"></i>
+                </div>
+                <div>
+                    <p>Total Applied</p>
+                    <h3>{{ total_applications }}</h3>
+                </div>
             </div>
-          </div>
-        </div>
 
-        <h4>Previous Test Results</h4>
-
-        <div class="table-responsive">
-          <table class="table table-bordered table-striped">
-            <thead>
-              <tr>
-                <th>Test Name</th>
-                <th>Score</th>
-                <th>Percentage</th>
-                <th>Date</th>
-                <th>Result</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {% for attempt in aptitude_attempts %}
-              <tr>
-                <td>{{ attempt.test.title }}</td>
-                <td>
-                  {{ attempt.score }} / {{ attempt.total_marks }}
-                </td>
-                <td>{{ attempt.percentage }}%</td>
-                <td>
-                  {{ attempt.attempted_on|date:"d M Y" }}
-                </td>
-                <td>
-                  <a href="{% url 'aptitude_result' attempt.id %}">
-                    View Result
-                  </a>
-                </td>
-              </tr>
-              {% empty %}
-              <tr>
-                <td colspan="5" class="text-center">
-                  You have not attended any aptitude tests yet.
-                  <a href="{% url 'aptitude_tests' %}">
-                    Start a Test
-                  </a>
-                </td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="col-lg-5">
-        <div class="card-premium p-4 mb-4">
-          <h6 class="fw-bold mb-3">Upcoming Tests</h6>
-          {% for test in upcoming_tests %}
-          <div class="d-flex justify-content-between align-items-center border-bottom py-2">
-            <div>
-              <div class="fw-semibold small">{{ test.title }}</div>
-              <div class="text-muted small">{{ test.duration_minutes }} min &bull; {{ test.total_questions }} Qs</div>
+            <div class="student-stat-card">
+                <div class="student-stat-icon stat-teal">
+                    <i class="bi bi-star"></i>
+                </div>
+                <div>
+                    <p>Shortlisted</p>
+                    <h3>{{ shortlisted_count }}</h3>
+                </div>
             </div>
-            <span class="badge-soft">{{ test.get_difficulty_display }}</span>
-          </div>
-          {% empty %}
-          <p class="text-muted small mb-0">No tests available right now.</p>
-          {% endfor %}
+
+            <div class="student-stat-card">
+                <div class="student-stat-icon stat-purple">
+                    <i class="bi bi-journal-check"></i>
+                </div>
+                <div>
+                    <p>Tests Available</p>
+                    <h3>{{ upcoming_tests|length }}</h3>
+                </div>
+            </div>
+
+            <div class="student-stat-card">
+                <div class="student-stat-icon stat-orange">
+                    <i class="bi bi-trophy"></i>
+                </div>
+                <div>
+                    <p>Selected</p>
+                    <h3>{{ selected_count }}</h3>
+                </div>
+            </div>
+
         </div>
 
-        <div class="card-premium p-4">
-          <h6 class="fw-bold mb-3">Announcements</h6>
-          {% for a in announcements %}
-          <div class="border-bottom py-2">
-            <div class="fw-semibold small">{{ a.title }}</div>
-            <div class="text-muted small">{{ a.posted_on|date:"d M Y" }}</div>
-          </div>
-          {% empty %}
-          <p class="text-muted small mb-0">No announcements yet.</p>
-          {% endfor %}
+        <!-- Dashboard Content Grid -->
+        <div class="student-content-grid">
+
+            <!-- Left Column -->
+            <div class="student-content-left">
+
+                <!-- Recent Applications -->
+                <section class="student-panel">
+                    <div class="student-panel-header">
+                        <div>
+                            <h5>Recent Applications</h5>
+                            <p>Your latest job application updates</p>
+                        </div>
+                        <i class="bi bi-file-earmark-text panel-heading-icon"></i>
+                    </div>
+
+                    <div class="student-panel-body">
+                        {% for app in applications %}
+                        <div class="application-row">
+                            <div class="application-company-icon">
+                                {% if app.job.company.logo %}
+                                <img src="{{ app.job.company.logo.url }}" alt="{{ app.job.company.name }} Logo">
+                                {% else %}
+                                {{ app.job.company.name|slice:":1" }}
+                                {% endif %}
+                            </div>
+
+                            <div class="application-info">
+                                <h6>{{ app.job.title }}</h6>
+                                <p>{{ app.job.company.name }} &bull; {{ app.applied_on|timesince }} ago</p>
+                            </div>
+
+                            <span class="badge-soft {% if app.status == 'SELECTED' %}badge-success-soft{% elif app.status == 'REJECTED' %}badge-important{% elif app.status == 'SHORTLISTED' or app.status == 'INTERVIEW' %}badge-teal-soft{% endif %}">
+                                {{ app.get_status_display }}
+                            </span>
+                        </div>
+                        {% empty %}
+                        <div class="student-empty-state">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <h6>No applications yet</h6>
+                            <p>Explore available jobs and apply for your first opportunity.</p>
+                            <a href="{% url 'opportunities' %}" class="dashboard-primary-btn">
+                                Browse Jobs
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <!-- Latest Jobs -->
+                <section class="student-panel">
+                    <div class="student-panel-header">
+                        <div>
+                            <h5>Latest Jobs For You</h5>
+                            <p>Explore the latest opportunities</p>
+                        </div>
+                        <a href="{% url 'opportunities' %}" class="student-view-link">View All</a>
+                    </div>
+
+                    <div class="student-panel-body">
+                        {% for job in latest_jobs %}
+                        <div class="latest-job-row">
+                            <div class="latest-job-icon">
+                                {% if job.company.logo %}
+                                <img src="{{ job.company.logo.url }}" alt="{{ job.company.name }} Logo">
+                                {% else %}
+                                <i class="bi bi-building"></i>
+                                {% endif %}
+                            </div>
+
+                            <div class="latest-job-info">
+                                <h6>{{ job.title }}</h6>
+                                <p>{{ job.company.name }} &bull; {{ job.location }}</p>
+                            </div>
+
+                            <a href="{% url 'apply_job' job.slug %}" class="student-apply-btn">
+                                Apply
+                            </a>
+                        </div>
+                        {% empty %}
+                        <p class="student-muted-text">No jobs available right now.</p>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <!-- Aptitude Performance -->
+                <section class="student-panel">
+                    <div class="student-panel-header">
+                        <div>
+                            <h5>My Aptitude Performance</h5>
+                            <p>Review your test performance</p>
+                        </div>
+                        <i class="bi bi-bar-chart-line panel-heading-icon"></i>
+                    </div>
+
+                    <div class="aptitude-summary-grid">
+                        <div class="aptitude-summary-card">
+                            <span>Tests Attended</span>
+                            <h3>{{ total_tests_attended }}</h3>
+                            <i class="bi bi-journal-check"></i>
+                        </div>
+
+                        <div class="aptitude-summary-card">
+                            <span>Best Percentage</span>
+                            <h3>{{ aptitude_best_score }}%</h3>
+                            <i class="bi bi-award"></i>
+                        </div>
+                    </div>
+
+                    <div class="student-table-heading">
+                        <h6>Previous Test Results</h6>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table student-results-table">
+                            <thead>
+                                <tr>
+                                    <th>Test Name</th>
+                                    <th>Score</th>
+                                    <th>Percentage</th>
+                                    <th>Date</th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for attempt in aptitude_attempts %}
+                                <tr>
+                                    <td>{{ attempt.test.title }}</td>
+                                    <td>{{ attempt.score }} / {{ attempt.total_marks }}</td>
+                                    <td>{{ attempt.percentage }}%</td>
+                                    <td>{{ attempt.attempted_on|date:"d M Y" }}</td>
+                                    <td>
+                                        <a href="{% url 'aptitude_result' attempt.id %}" class="student-view-link">
+                                            View Result
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-4">
+                                        No test attempts yet.
+                                        <a href="{% url 'aptitude_tests' %}">Start a Test</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Column -->
+            <div class="student-content-right">
+
+                <!-- AI Resume Analyzer Widget -->
+                <section class="student-panel dash-resume-panel">
+                    <div class="student-panel-header">
+                        <div>
+                            <h5>AI Resume Analyzer</h5>
+                            <p>ATS compatibility &amp; job skill match</p>
+                        </div>
+                        <i class="bi bi-stars panel-heading-icon"></i>
+                    </div>
+
+                    <div class="student-panel-body">
+                        {% if latest_resume_analysis %}
+                        <div class="dash-resume-score-box">
+                            <div class="dash-resume-score-ring">
+                                <span>{{ latest_resume_analysis.ats_score }}%</span>
+                                <small>ATS</small>
+                            </div>
+                            <div class="dash-resume-score-meta">
+                                <h6>{{ latest_resume_analysis.original_filename|truncatechars:26 }}</h6>
+                                <p>
+                                    {{ latest_resume_analysis.score_label }} &bull;
+                                    {{ latest_resume_analysis.job_match_score }}% Job Match
+                                </p>
+                                <span class="analyzer-source-pill {% if latest_resume_analysis.is_ai_generated %}source-gemini{% else %}source-local{% endif %}">
+                                    <i class="bi {% if latest_resume_analysis.is_ai_generated %}bi-stars{% else %}bi-cpu{% endif %}"></i>
+                                    {{ latest_resume_analysis.get_analysis_source_display }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="dash-resume-actions">
+                            <a href="{% url 'resume_analysis_detail' latest_resume_analysis.id %}" class="student-panel-action">
+                                View Full Report <i class="bi bi-arrow-right"></i>
+                            </a>
+                            <a href="{% url 'resume_analyzer' %}" class="student-view-link">
+                                Re-analyze ({{ resume_analyses_count }})
+                            </a>
+                        </div>
+                        {% else %}
+                        <div class="dash-resume-empty">
+                            <p class="student-muted-text mb-3">
+                                Scan your PDF or DOCX resume to get an ATS score, skill gaps, and AI-powered improvements.
+                            </p>
+                            <a href="{% url 'resume_analyzer' %}" class="dashboard-primary-btn w-100">
+                                <i class="bi bi-cloud-arrow-up"></i> Scan My Resume
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </section>
+
+                <!-- Upcoming Tests -->
+                <section class="student-panel">
+                    <div class="student-panel-header">
+                        <div>
+                            <h5>Upcoming Tests</h5>
+                            <p>Tests available for you</p>
+                        </div>
+                        <i class="bi bi-journal-check panel-heading-icon"></i>
+                    </div>
+
+                    <div class="student-panel-body">
+                        {% for test in upcoming_tests %}
+                        <div class="upcoming-test-row">
+                            <div class="upcoming-test-icon">
+                                <i class="bi bi-pencil-square"></i>
+                            </div>
+                            <div class="upcoming-test-info">
+                                <h6>{{ test.title }}</h6>
+                                <p>{{ test.duration_minutes }} min &bull; {{ test.total_questions }} Questions</p>
+                                <span class="test-difficulty">{{ test.get_difficulty_display }}</span>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="student-muted-text">No tests available right now.</p>
+                        {% endfor %}
+
+                        <a href="{% url 'aptitude_tests' %}" class="student-panel-action">
+                            Explore Aptitude Tests <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Announcements -->
+                <section class="student-panel">
+                    <div class="student-panel-header">
+                        <div>
+                            <h5>Announcements</h5>
+                            <p>Latest placement updates</p>
+                        </div>
+                        <i class="bi bi-megaphone panel-heading-icon"></i>
+                    </div>
+
+                    <div class="student-panel-body">
+                        {% for a in announcements %}
+                        <div class="student-announcement-row">
+                            <div class="announcement-dot"></div>
+                            <div>
+                                <h6>{{ a.title }}</h6>
+                                <p>{{ a.posted_on|date:"d M Y" }}</p>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="student-muted-text">No announcements yet.</p>
+                        {% endfor %}
+
+                        <a href="{% url 'announcements' %}" class="student-panel-action">
+                            View All Announcements <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
         </div>
-      </div>
-    </div>
-  </main>
+
+    </main>
 </div>
 {% endblock %}

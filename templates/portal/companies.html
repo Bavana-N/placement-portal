@@ -1,89 +1,267 @@
 {% extends 'base.html' %}
+{% load static %}
+
 {% block title %}Companies | PlacePro{% endblock %}
+
 {% block content %}
-<section class="section-pad">
-  <div class="container">
-    <div class="text-center mb-4 reveal">
-      <h1 class="section-title">Top <span class="gradient-text">Companies</span></h1>
-      <p class="section-subtitle">Explore top recruiters and their open opportunities</p>
-    </div>
+<section class="companies-page section-pad">
+    <div class="container">
 
-    <form method="get" class="card-premium p-3 mb-5 reveal">
-      <div class="row g-2">
-        <div class="col-md-8">
-          <div class="input-group">
-            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
-            <input type="text" name="q" value="{{ query }}" class="form-control border-start-0"
-              placeholder="Search companies...">
-          </div>
+        <!-- Page Header -->
+
+        <!-- PREMIUM COMPANIES HERO -->
+        <div class="companies-header companies-hero-header reveal">
+
+            <!-- Left Briefcase Icon -->
+            <div class="companies-hero-icon">
+                <i class="bi bi-briefcase-fill"></i>
+            </div>
+
+            <!-- Center Hero Content -->
+            <div class="companies-hero-copy">
+
+                <span class="companies-eyebrow">
+                    <i class="bi bi-people-fill"></i>
+                    OUR RECRUITING PARTNERS
+                </span>
+
+                <h1>
+                    Explore Top
+                    <span class="gradient-text">Companies</span>
+                </h1>
+
+                <p>
+                    Discover leading recruiters and explore career
+                    opportunities with them.
+                </p>
+
+                <span class="companies-hero-accent"></span>
+
+            </div>
+
+            <!-- Right Office Buildings Illustration -->
+            <div class="companies-hero-art" aria-hidden="true">
+
+                <svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+
+                    <defs>
+                        <linearGradient id="buildingBlue" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#d9efff" />
+                            <stop offset="100%" stop-color="#6fa9dc" />
+                        </linearGradient>
+
+                        <linearGradient id="buildingDark" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#91c6ee" />
+                            <stop offset="100%" stop-color="#2565a5" />
+                        </linearGradient>
+
+                        <pattern id="buildingWindows" width="19" height="23" patternUnits="userSpaceOnUse">
+                            <rect x="5" y="5" width="8" height="11" rx="1" fill="#ffffff" opacity="0.8" />
+                        </pattern>
+                    </defs>
+
+                    <!-- Background -->
+                    <path d="M0 245 Q100 205 205 238 T440 226 V280 H0Z" fill="#d9eeff" />
+
+                    <!-- Left Building -->
+                    <rect x="20" y="115" width="82" height="132" rx="4" fill="url(#buildingBlue)" stroke="#6ea5d2"
+                        stroke-width="2" />
+
+                    <rect x="20" y="115" width="82" height="132" fill="url(#buildingWindows)" />
+
+                    <!-- Middle Building -->
+                    <rect x="112" y="65" width="93" height="182" rx="4" fill="url(#buildingBlue)" stroke="#639bc9"
+                        stroke-width="2" />
+
+                    <rect x="112" y="65" width="93" height="182" fill="url(#buildingWindows)" />
+
+                    <!-- Main Tall Building -->
+                    <path d="M218 30 L255 5 L337 30 V247 H218Z" fill="url(#buildingDark)" stroke="#397cb3"
+                        stroke-width="2" />
+
+                    <path d="M218 30 L255 5 L255 247 H218Z" fill="#b6dcf7" opacity="0.45" />
+
+                    <rect x="230" y="43" width="94" height="204" fill="url(#buildingWindows)" />
+
+                    <!-- Right Building -->
+                    <path d="M344 92 L377 68 L426 92 V247 H344Z" fill="url(#buildingBlue)" stroke="#639bc9"
+                        stroke-width="2" />
+
+                    <rect x="350" y="101" width="68" height="146" fill="url(#buildingWindows)" />
+
+                    <!-- Building Details -->
+                    <path d="M267 17 V247 M299 27 V247" stroke="#ffffff" stroke-width="2" opacity="0.5" />
+
+                    <path d="M130 78 V247 M176 78 V247" stroke="#ffffff" stroke-width="2" opacity="0.5" />
+
+                    <!-- Trees -->
+                    <g fill="#42a68b">
+                        <circle cx="13" cy="225" r="14" />
+                        <circle cx="39" cy="230" r="12" />
+                        <circle cx="103" cy="232" r="16" />
+                        <circle cx="325" cy="232" r="17" />
+                        <circle cx="405" cy="227" r="17" />
+                        <circle cx="432" cy="234" r="13" />
+                    </g>
+
+                    <g fill="#258567">
+                        <circle cx="22" cy="232" r="10" />
+                        <circle cx="93" cy="237" r="11" />
+                        <circle cx="330" cy="240" r="10" />
+                        <circle cx="418" cy="236" r="12" />
+                    </g>
+
+                    <!-- Ground -->
+                    <path d="M0 247 Q120 235 220 247 T440 247" fill="none" stroke="#62b99e" stroke-width="3" />
+
+                </svg>
+
+            </div>
+
         </div>
-        <div class="col-md-3">
-          <select name="industry" class="form-select industry-select">
-            <option value="">All Industries</option>
-            {% for value, label in industries %}
-            <option value="{{ value }}" {% if selected_industry == value %}selected{% endif %}>
-              {{ label }}</option>
+        <!-- END COMPANIES HERO -->
+
+
+        <!-- Search and Filter -->
+        <form method="get" class="company-filter-panel reveal">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-6">
+                    <label class="company-filter-label">Search Company</label>
+                    <div class="company-search-box">
+                        <i class="bi bi-search"></i>
+                        <input type="text" name="q" value="{{ query }}" placeholder="Search by company name...">
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="company-filter-label">Industry</label>
+                    <select name="industry" class="form-select company-industry-select">
+                        <option value="">All Industries</option>
+                        {% for value, label in industries %}
+                        <option value="{{ value }}" {% if selected_industry == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit" class="company-search-btn">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Company Results -->
+        <div class="companies-results-heading reveal">
+            <div>
+                <h4>Recruiting Partners</h4>
+                <p>Explore companies hiring through PlacePro.</p>
+            </div>
+            <span class="companies-results-label">
+                <i class="bi bi-building"></i> Company Directory
+            </span>
+        </div>
+
+        <div class="row g-4 reveal">
+            {% for company in page_obj %}
+            <div class="col-md-6 col-lg-4">
+                <div class="company-list-card">
+
+                    <div class="company-card-top">
+                        <div class="company-logo-badge">
+                            {% if company.logo %}
+                            <img src="{{ company.logo.url }}" alt="{{ company.name }} Logo"
+                                class="company-logo-{{ company.name|slugify }}"> {% else %}
+                            <span>{{ company.name|slice:":1" }}</span>
+                            {% endif %}
+                        </div>
+
+                        <span class="company-rating">
+                            <i class="bi bi-star-fill"></i> {{ company.rating }}
+                        </span>
+                    </div>
+
+                    <div class="company-card-details">
+                        <h5>{{ company.name }}</h5>
+
+                        <span class="company-industry">
+                            <i class="bi bi-briefcase"></i>
+                            {{ company.get_industry_display }}
+                        </span>
+
+                        <p class="company-location">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            {{ company.location }}
+                        </p>
+                    </div>
+
+                    <div class="company-card-footer">
+                        <span class="company-jobs-count">
+                            <i class="bi bi-briefcase-fill"></i>
+                            {{ company.open_jobs_count }} Open Jobs
+                        </span>
+
+                        <a href="{% url 'company_detail' company.slug %}" class="company-view-btn">
+                            View Details <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            {% empty %}
+            <div class="col-12">
+                <div class="company-empty-state">
+                    <div class="company-empty-icon">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <h4>No Companies Found</h4>
+                    <p>We couldn't find any companies matching your search. Try another keyword or industry.</p>
+                    <a href="{% url 'companies' %}" class="company-reset-btn">
+                        View All Companies
+                    </a>
+                </div>
+            </div>
             {% endfor %}
-          </select>
         </div>
-        <div class="col-md-1">
-          <button type="submit" class="btn btn-gradient w-100">Go</button>
-        </div>
-      </div>
-    </form>
 
-    <div class="row g-4 reveal">
-      {% for company in page_obj %}
-      <div class="col-md-6 col-lg-4">
-        <div class="card-premium p-4 h-100">
-          <div class="d-flex justify-content-between align-items-start mb-3">
-            <div class="company-logo-badge">
-              {% if company.logo %}
-              <img src="{{ company.logo.url }}" alt="{{ company.name }} Logo">
-              {% else %}
-              {{ company.name|slice:":1" }}
-              {% endif %}
-            </div> <span class="rating-star small"><i class="bi bi-star-fill"></i> {{ company.rating }}</span>
-          </div>
-          <h5 class="fw-bold mb-1">{{ company.name }}</h5>
-          <p class="text-muted small mb-1">{{ company.get_industry_display }}</p>
-          <p class="text-muted small mb-3"><i class="bi bi-geo-alt"></i> {{ company.location }}</p>
-          <div class="d-flex justify-content-between align-items-center">
-            <span class="badge-soft">{{ company.open_jobs_count }} Open Jobs</span>
-            <a href="{% url 'company_detail' company.slug %}" class="btn btn-outline-gradient btn-sm">Visit Company</a>
-          </div>
-        </div>
-      </div>
-      {% empty %}
-      <div class="col-12">
-        <div class="empty-state">
-          <div class="empty-icon"><i class="bi bi-building"></i></div>
-          <h5>No companies found</h5>
-          <p class="text-muted">Try adjusting your search or filters.</p>
-        </div>
-      </div>
-      {% endfor %}
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav class="company-pagination-wrapper" aria-label="Company pages">
+            <ul class="pagination company-pagination">
+
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link"
+                        href="?page={{ page_obj.previous_page_number }}&q={{ query }}&industry={{ selected_industry }}">
+                        <i class="bi bi-chevron-left"></i> Previous
+                    </a>
+                </li>
+                {% endif %}
+
+                {% for num in page_obj.paginator.page_range %}
+                <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                    <a class="page-link" href="?page={{ num }}&q={{ query }}&industry={{ selected_industry }}">
+                        {{ num }}
+                    </a>
+                </li>
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link"
+                        href="?page={{ page_obj.next_page_number }}&q={{ query }}&industry={{ selected_industry }}">
+                        Next <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+                {% endif %}
+
+            </ul>
+        </nav>
+        {% endif %}
+
     </div>
-
-    {% if page_obj.has_other_pages %}
-    <nav class="mt-5 d-flex justify-content-center">
-      <ul class="pagination">
-        {% if page_obj.has_previous %}
-        <li class="page-item"><a class="page-link"
-            href="?page={{ page_obj.previous_page_number }}&q={{ query }}&industry={{ selected_industry }}">Previous</a>
-        </li>
-        {% endif %}
-        {% for num in page_obj.paginator.page_range %}
-        <li class="page-item {% if page_obj.number == num %}active{% endif %}"><a class="page-link"
-            href="?page={{ num }}&q={{ query }}&industry={{ selected_industry }}">{{ num }}</a></li>
-        {% endfor %}
-        {% if page_obj.has_next %}
-        <li class="page-item"><a class="page-link"
-            href="?page={{ page_obj.next_page_number }}&q={{ query }}&industry={{ selected_industry }}">Next</a></li>
-        {% endif %}
-      </ul>
-    </nav>
-    {% endif %}
-  </div>
 </section>
 {% endblock %}

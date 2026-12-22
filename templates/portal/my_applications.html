@@ -1,0 +1,147 @@
+
+{% extends 'base.html' %}
+{% block title %}My Applications | PlacePro{% endblock %}
+
+{% block content %}
+<section class="my-applications-page">
+
+    <div class="applications-header">
+        <span>STUDENT PORTAL</span>
+        <h1>My Applications</h1>
+        <p>Track your job applications and stay updated on your career journey.</p>
+    </div>
+
+    <div class="applications-container">
+
+        <!-- Statistics -->
+        <div class="application-stats">
+
+            <div class="application-stat-card">
+                <div class="application-stat-icon blue">
+                    <i class="bi bi-briefcase"></i>
+                </div>
+                <div>
+                    <h3>{{ total_applications }}</h3>
+                    <p>Total Applications</p>
+                </div>
+            </div>
+
+            <div class="application-stat-card">
+                <div class="application-stat-icon teal">
+                    <i class="bi bi-star"></i>
+                </div>
+                <div>
+                    <h3>{{ shortlisted_count }}</h3>
+                    <p>Shortlisted</p>
+                </div>
+            </div>
+
+            <div class="application-stat-card">
+                <div class="application-stat-icon green">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <div>
+                    <h3>{{ selected_count }}</h3>
+                    <p>Selected</p>
+                </div>
+            </div>
+
+            <div class="application-stat-card">
+                <div class="application-stat-icon red">
+                    <i class="bi bi-x-circle"></i>
+                </div>
+                <div>
+                    <h3>{{ rejected_count }}</h3>
+                    <p>Rejected</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Application List -->
+        <div class="applications-list-card">
+
+            <div class="applications-list-heading">
+                <div>
+                    <h4>Application History</h4>
+                    <p>View the current status of your applications.</p>
+                </div>
+                <a href="{% url 'opportunities' %}" class="browse-jobs-btn">
+                    <i class="bi bi-plus-lg"></i> Browse Jobs
+                </a>
+            </div>
+
+            {% for application in applications %}
+            <div class="application-history-item reveal">
+
+                <div class="application-company-icon">
+                    {% if application.job.company.logo %}
+                    <img src="{{ application.job.company.logo.url }}" alt="{{ application.job.company.name }} Logo">
+                    {% else %}
+                    {{ application.job.company.name|slice:":1" }}
+                    {% endif %}
+                </div>
+
+                <div class="application-history-info">
+                    <h5>{{ application.job.title }}</h5>
+                    <p>{{ application.job.company.name }}</p>
+
+                    <div class="application-history-meta">
+                        <span>
+                            <i class="bi bi-geo-alt"></i>
+                            {{ application.job.location }}
+                        </span>
+                        <span>
+                            <i class="bi bi-briefcase"></i>
+                            {{ application.job.get_job_type_display }}
+                        </span>
+                        <span>
+                            <i class="bi bi-calendar3"></i>
+                            Applied {{ application.applied_on|date:"d M Y" }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="application-history-status">
+                    {% if application.status == 'SELECTED' %}
+                        <span class="application-status selected">
+                            <i class="bi bi-check-circle"></i> Selected
+                        </span>
+                    {% elif application.status == 'SHORTLISTED' %}
+                        <span class="application-status shortlisted">
+                            <i class="bi bi-star"></i> Shortlisted
+                        </span>
+                    {% elif application.status == 'INTERVIEW' %}
+                        <span class="application-status interview">
+                            <i class="bi bi-calendar-event"></i> Interview Scheduled
+                        </span>
+                    {% elif application.status == 'REJECTED' %}
+                        <span class="application-status rejected">
+                            <i class="bi bi-x-circle"></i> Rejected
+                        </span>
+                    {% else %}
+                        <span class="application-status pending">
+                            <i class="bi bi-hourglass-split"></i> Pending
+                        </span>
+                    {% endif %}
+                </div>
+
+            </div>
+            {% empty %}
+
+            <div class="applications-empty">
+                <i class="bi bi-file-earmark-text"></i>
+                <h4>No Applications Yet</h4>
+                <p>You haven't applied for any jobs. Explore opportunities and start your career journey!</p>
+                <a href="{% url 'opportunities' %}" class="browse-jobs-btn">
+                    Explore Jobs <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

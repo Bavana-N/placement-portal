@@ -2,3 +2,8 @@ Django==6.0.7
 Pillow==12.1.1
 whitenoise
 gunicorn
+pypdf
+python-docx
+google-genai
+python-dotenv
+psycopg[binary]>=3.2,<4

@@ -1,39 +1,121 @@
+
 {% extends 'base.html' %}
+{% load static %}
+
 {% block title %}Login | PlacePro{% endblock %}
+
 {% block content %}
-<section class="container section-pad">
-  <div class="row auth-split align-items-center g-4">
-    <div class="col-lg-6 d-none d-lg-block">
-      <div class="auth-visual">
-        <i class="bi bi-laptop" style="font-size:6rem;opacity:0.6;"></i>
-        <h3 class="fw-bold mt-4">Welcome Back!</h3>
-        <p class="opacity-90">Login to continue your placement journey and explore opportunities.</p>
-      </div>
-    </div>
-    <div class="col-lg-6">
-      <div class="auth-card mx-auto" style="max-width:460px;">
-        <h3 class="fw-bold mb-4">Login</h3>
-        <form method="post" class="needs-validation" novalidate>
-          {% csrf_token %}
-          <div class="mb-3">
-            <label class="form-label fw-semibold">Username</label>
-            {{ form.username }}
-          </div>
-          <div class="mb-3">
-            <label class="form-label fw-semibold">Password</label>
-            {{ form.password }}
-          </div>
-          <div class="d-flex justify-content-between align-items-center mb-4">
-            <div class="form-check">
-              <input class="form-check-input" type="checkbox" id="rememberMe">
-              <label class="form-check-label small" for="rememberMe">Remember me</label>
+
+<section class="login-page">
+    <div class="login-wrapper">
+
+        <!-- LEFT BRANDING PANEL -->
+        <div class="login-brand-panel">
+            <div class="login-brand-content">
+
+                <div class="login-logo">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    <span>PlacePro</span>
+                </div>
+
+                <div class="login-welcome">
+                    <span class="login-tag">YOUR CAREER STARTS HERE</span>
+                    <h1>Welcome<br>Back!</h1>
+                    <p>
+                        Login to continue your placement journey,
+                        discover opportunities and build your future
+                        with PlacePro.
+                    </p>
+
+                    <div class="login-benefits">
+                        <div><i class="bi bi-check-circle-fill"></i> Explore top job opportunities</div>
+                        <div><i class="bi bi-check-circle-fill"></i> Connect with leading companies</div>
+                        <div><i class="bi bi-check-circle-fill"></i> Track your placement journey</div>
+                    </div>
+                </div>
+
+                <div class="login-brand-footer">
+                    Your Future. Our Mission.
+                </div>
+
             </div>
-          </div>
-          <button type="submit" class="btn btn-gradient w-100 py-2">Login</button>
-        </form>
-        <p class="text-center text-muted small mt-4 mb-0">Don't have an account? <a href="{% url 'register' %}" class="fw-semibold text-primary-custom">Register here</a></p>
-      </div>
+        </div>
+
+        <!-- RIGHT LOGIN FORM -->
+        <div class="login-form-panel">
+            <div class="login-form-content">
+
+                <div class="login-mobile-logo">
+                    <i class="bi bi-mortarboard-fill"></i> PlacePro
+                </div>
+
+                <span class="login-form-tag">WELCOME BACK</span>
+                <h2>Login to your account</h2>
+                <p class="login-form-subtitle">
+                    Enter your details to access your account.
+                </p>
+
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ next|default:'' }}">
+
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger py-2 small mb-3" role="alert">
+                        {{ form.non_field_errors }}
+                    </div>
+                    {% endif %}
+
+                    <div class="login-input-group">
+                        <label class="form-label">Username</label>
+                        <div class="login-input-wrap">
+                            <i class="bi bi-person"></i>
+                            {{ form.username }}
+                        </div>
+                        {% if form.username.errors %}
+                        <div class="text-danger small mt-1">{{ form.username.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="login-input-group">
+                        <label class="form-label">Password</label>
+                        <div class="login-input-wrap">
+                            <i class="bi bi-lock"></i>
+                            {{ form.password }}
+                        </div>
+                        {% if form.password.errors %}
+                        <div class="text-danger small mt-1">{{ form.password.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe" name="remember_me" checked>
+                            <label class="form-check-label small" for="rememberMe">
+                                Remember me
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-submit-btn">
+                        Login <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <div class="login-register-link">
+                    Don't have an account?
+                    <a href="{% url 'register' %}">Create an account</a>
+                </div>
+
+                <div class="login-security">
+                    <i class="bi bi-shield-check"></i>
+                    Your information is protected and secure.
+                </div>
+
+            </div>
+        </div>
+
     </div>
-  </div>
 </section>
+
 {% endblock %}

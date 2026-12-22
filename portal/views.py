@@ -1,48 +1,88 @@
+import os
+import secrets
+
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib import messages
+from django.core.files.base import ContentFile
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_POST
 
 from .models import (
     Company, Job, Application, Announcement,
-    AptitudeTest,AptitudeQuestion, AptitudeAttempt,ContactMessage,Profile
+    AptitudeTest, AptitudeQuestion, AptitudeAttempt, ContactMessage,
+    Profile, ResumeAnalysis,
 )
-from .forms import RegisterForm, ApplicationForm, ContactForm,ProfileForm
+from .forms import RegisterForm, ApplicationForm, ContactForm, ProfileForm, ResumeAnalysisForm
+from .services.resume_analyzer import (
+    ResumeExtractionError,
+    ResumeValidationError,
+    analyze_resume,
+)
 
 
 # ---------------------------------------------------------------------------
 # HOME
 # ---------------------------------------------------------------------------
+
 def home(request):
+    total_students = Profile.objects.count()
+
+    placed_students = Application.objects.filter(
+        status='SELECTED'
+    ).values('applicant_id').distinct().count()
+
+    placement_rate = round(
+        (placed_students / total_students) * 100
+    ) if total_students else 0
+
     context = {
         'total_companies': Company.objects.count(),
         'total_jobs': Job.objects.filter(is_active=True).count(),
-        'placed_students': Application.objects.filter(status='SELECTED').count() or 850,
-        'placement_rate': 95,
-        'featured_companies': Company.objects.filter(is_featured=True)[:6] or Company.objects.all()[:6],
-        'latest_jobs': Job.objects.filter(is_active=True).select_related('company')[:4],
+        'placed_students': placed_students,
+        'placement_rate': placement_rate,
+        'featured_companies': Company.objects.filter(
+            is_featured=True
+        )[:6] or Company.objects.all()[:6],
+        'latest_jobs': Job.objects.filter(
+            is_active=True
+        ).select_related('company')[:4],
         'announcements': Announcement.objects.all()[:3],
     }
+
     return render(request, 'portal/home.html', context)
 
 
 # ---------------------------------------------------------------------------
 # ABOUT
 # ---------------------------------------------------------------------------
+
 def about(request):
+    total_students = Profile.objects.count()
+
+    placed_students = Application.objects.filter(
+        status='SELECTED'
+    ).values('applicant_id').distinct().count()
+
+    placement_rate = round(
+        (placed_students / total_students) * 100
+    ) if total_students else 0
+
     context = {
         'total_companies': Company.objects.count(),
         'total_jobs': Job.objects.filter(is_active=True).count(),
-        'placed_students': Application.objects.filter(status='SELECTED').count() or 850,
-        'placement_rate': 95,
+        'placed_students': placed_students,
+        'placement_rate': placement_rate,
+        'total_students': total_students,
     }
+
     return render(request, 'portal/about.html', context)
-
-
 # ---------------------------------------------------------------------------
 # COMPANIES (list, search, filter)
 # ---------------------------------------------------------------------------
@@ -105,6 +145,7 @@ def opportunities(request):
         'query': query,
         'location': location,
         'job_type': job_type,
+        'experience': experience,
     }
     return render(request, 'portal/opportunities.html', context)
 
@@ -152,6 +193,10 @@ def dashboard(request):
         student=request.user
     ).select_related('test').order_by('-attempted_on')
 
+    resume_analyses = ResumeAnalysis.objects.filter(
+        student=request.user
+    ).select_related('target_job', 'target_job__company')
+
     context = {
         'applications': applications[:5],
         'total_applications': applications.count(),
@@ -174,9 +219,74 @@ def dashboard(request):
             (a.percentage for a in aptitude_attempts),
             default=0
         ),
+
+        # Resume Analyzer statistics
+        'latest_resume_analysis': resume_analyses.first(),
+        'recent_resume_analyses': resume_analyses[:3],
+        'resume_analyses_count': resume_analyses.count(),
     }
 
     return render(request, 'portal/dashboard.html', context)
+
+# ---------------------------------------------------------------------------
+# ADMIN DASHBOARD
+# ---------------------------------------------------------------------------
+
+@staff_member_required(login_url='login')
+def admin_dashboard(request):
+
+    context = {
+        'total_students': Profile.objects.count(),
+        'total_companies': Company.objects.count(),
+        'total_jobs': Job.objects.count(),
+        'total_applications': Application.objects.count(),
+        'total_announcements': Announcement.objects.count(),
+
+        'recent_jobs': Job.objects.select_related(
+            'company'
+        ).order_by('-id')[:5],
+
+        'recent_applications': Application.objects.select_related(
+            'applicant', 'job', 'job__company'
+        ).order_by('-id')[:5],
+    }
+
+    return render(
+        request,
+        'portal/admin_dashboard.html',
+        context
+    )
+# ---------------------------------------------------------------------------
+# MY APPLICATIONS
+# ---------------------------------------------------------------------------
+@login_required
+def my_applications(request):
+    applications = Application.objects.filter(
+        applicant=request.user
+    ).select_related(
+        'job', 'job__company'
+    ).order_by('-id')
+
+    context = {
+        'applications': applications,
+        'total_applications': applications.count(),
+        'shortlisted_count': applications.filter(
+            status='SHORTLISTED'
+        ).count(),
+        'selected_count': applications.filter(
+            status='SELECTED'
+        ).count(),
+        'rejected_count': applications.filter(
+            status='REJECTED'
+        ).count(),
+    }
+
+    return render(
+        request,
+        'portal/my_applications.html',
+        context
+    )
+
 
 # ---------------------------------------------------------------------------
 # AUTH: LOGIN / LOGOUT / REGISTER
@@ -185,18 +295,28 @@ def login_view(request):
     if request.user.is_authenticated:
         return redirect('dashboard')
 
+    next_url = request.POST.get('next') or request.GET.get('next', '')
+
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
         if form.is_valid():
             user = form.get_user()
             login(request, user)
+            if not request.POST.get('remember_me'):
+                request.session.set_expiry(0)
             messages.success(request, f"Welcome back, {user.first_name or user.username}!")
+            if next_url and url_has_allowed_host_and_scheme(
+                next_url,
+                allowed_hosts={request.get_host()},
+                require_https=request.is_secure(),
+            ):
+                return redirect(next_url)
             return redirect('dashboard')
         else:
             messages.error(request, "Invalid username or password.")
     else:
         form = AuthenticationForm()
-    return render(request, 'portal/login.html', {'form': form})
+    return render(request, 'portal/login.html', {'form': form, 'next': next_url})
 
 
 def logout_view(request):
@@ -273,19 +393,26 @@ def aptitude_test_detail(request, test_id):
         is_active=True
     )
     questions = test.questions.all()
-    
+
     if not questions.exists():
-        messages.warning(request, "இந்த test-ல் questions இன்னும் add செய்யவில்லை.")
+        messages.warning(request, "Questions have not been added to this test yet.")
         return redirect('aptitude_tests')
 
+    token_key = f"aptitude_token_{test.id}"
+    last_attempt_key = f"aptitude_last_attempt_{test.id}"
+
     if request.method == 'POST':
-        # Prevent accidental duplicate submission from the same page
-        attempt_key = f"aptitude_submitted_{test.id}"
-        if request.session.get(attempt_key):
-            return redirect(
-                'aptitude_result',
-                attempt_id=request.session[attempt_key]
-            )
+        posted_token = request.POST.get('submit_token', '')
+        expected_token = request.session.get(token_key)
+
+        # Prevent duplicate submission from double-clicks while still allowing retakes
+        if not expected_token or posted_token != expected_token:
+            last_attempt_id = request.session.get(last_attempt_key)
+            if last_attempt_id:
+                return redirect('aptitude_result', attempt_id=last_attempt_id)
+            return redirect('aptitude_test_detail', test_id=test.id)
+
+        request.session.pop(token_key, None)
 
         score = 0
         submitted_answers = {}
@@ -309,17 +436,20 @@ def aptitude_test_detail(request, test_id):
             total_marks=questions.count(),
             answers=submitted_answers,
         )
-        request.session[attempt_key] = attempt.id
+        request.session[last_attempt_key] = attempt.id
 
         return redirect(
             'aptitude_result',
             attempt_id=attempt.id
         )
 
+    submit_token = secrets.token_urlsafe(16)
+    request.session[token_key] = submit_token
+
     return render(
         request,
         'portal/aptitude_test_detail.html',
-        {'test': test, 'questions': questions}
+        {'test': test, 'questions': questions, 'submit_token': submit_token}
     )
 
 
@@ -356,7 +486,10 @@ def profile_view(request):
         )
         if form.is_valid():
             form.save()
+            messages.success(request, "Your profile has been updated successfully!")
             return redirect('profile')
+        else:
+            messages.error(request, "Please correct the errors below.")
     else:
         form = ProfileForm(instance=profile_obj)
 
@@ -364,6 +497,118 @@ def profile_view(request):
         'form': form,
         'profile': profile_obj,
     })
+
+
+# ---------------------------------------------------------------------------
+# AI RESUME ANALYZER
+# ---------------------------------------------------------------------------
+@login_required
+def resume_analyzer(request):
+    profile_obj, _ = Profile.objects.get_or_create(user=request.user)
+    analyses = ResumeAnalysis.objects.filter(student=request.user).select_related('target_job', 'target_job__company')
+
+    if request.method == 'POST':
+        form = ResumeAnalysisForm(request.POST, request.FILES, profile=profile_obj)
+        if form.is_valid():
+            uploaded = form.cleaned_data.get('resume_file')
+            use_profile = form.cleaned_data.get('use_profile_resume')
+            target_job = form.cleaned_data.get('target_job')
+            target_role = form.cleaned_data.get('target_role', '').strip()
+            job_description = form.cleaned_data.get('job_description', '').strip()
+
+            try:
+                if uploaded:
+                    original_filename = os.path.basename(uploaded.name)
+                    raw_bytes = uploaded.read()
+                else:
+                    original_filename = os.path.basename(profile_obj.resume.name)
+                    with profile_obj.resume.open('rb') as fp:
+                        raw_bytes = fp.read()
+
+                result = analyze_resume(
+                    raw_bytes=raw_bytes,
+                    filename=original_filename,
+                    target_job=target_job,
+                    target_role=target_role,
+                    job_description=job_description,
+                )
+
+                analysis = ResumeAnalysis(
+                    student=request.user,
+                    original_filename=original_filename,
+                    file_type=result.file_type,
+                    target_job=target_job,
+                    target_role=target_role or (target_job.title if target_job else ''),
+                    job_description=job_description,
+                    extracted_text=result.extracted_text,
+                    word_count=result.word_count,
+                    ats_score=result.ats_score,
+                    job_match_score=result.job_match_score,
+                    ats_breakdown=result.ats_breakdown,
+                    technical_skills=result.technical_skills,
+                    soft_skills=result.soft_skills,
+                    matched_skills=result.matched_skills,
+                    missing_skills=result.missing_skills,
+                    strengths=result.strengths,
+                    weaknesses=result.weaknesses,
+                    suggestions=result.suggestions,
+                    summary=result.summary,
+                    analysis_source=result.analysis_source,
+                    ai_status_note=result.ai_status_note,
+                )
+                analysis.resume_file.save(original_filename, ContentFile(raw_bytes), save=False)
+                analysis.save()
+
+                messages.success(request, 'Resume analysis completed!')
+                return redirect('resume_analysis_detail', analysis_id=analysis.id)
+
+            except (ResumeValidationError, ResumeExtractionError) as exc:
+                form.add_error('resume_file', str(exc))
+                messages.error(request, str(exc))
+            except OSError:
+                messages.error(request, 'Could not read the selected resume file. Please re-upload your resume.')
+        else:
+            messages.error(request, 'Please check the form errors below.')
+    else:
+        initial = {}
+        job_id = request.GET.get('job')
+        if job_id and job_id.isdigit():
+            initial['target_job'] = Job.objects.filter(id=int(job_id), is_active=True).first()
+        form = ResumeAnalysisForm(initial=initial, profile=profile_obj)
+
+    return render(request, 'portal/resume_analyzer.html', {
+        'form': form,
+        'profile': profile_obj,
+        'analyses': analyses[:10],
+        'latest_analysis': analyses.first(),
+    })
+
+
+@login_required
+def resume_analysis_detail(request, analysis_id):
+    analysis = get_object_or_404(
+        ResumeAnalysis.objects.select_related('target_job', 'target_job__company'),
+        id=analysis_id,
+        student=request.user,
+    )
+    history = ResumeAnalysis.objects.filter(student=request.user)[:8]
+    return render(request, 'portal/resume_analysis_detail.html', {
+        'analysis': analysis,
+        'history': history,
+    })
+
+
+@login_required
+@require_POST
+def resume_analysis_delete(request, analysis_id):
+    analysis = get_object_or_404(ResumeAnalysis, id=analysis_id, student=request.user)
+    if analysis.resume_file:
+        analysis.resume_file.delete(save=False)
+    analysis.delete()
+    messages.info(request, 'Resume analysis entry deleted.')
+    return redirect('resume_analyzer')
+
+
 # ---------------------------------------------------------------------------
 # CUSTOM 404
 # ---------------------------------------------------------------------------

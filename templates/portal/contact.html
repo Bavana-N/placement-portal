@@ -1,51 +1,125 @@
+
 {% extends 'base.html' %}
 {% block title %}Contact Us | PlacePro{% endblock %}
+
 {% block content %}
-<section class="section-pad">
-  <div class="container">
-    <div class="text-center mb-5 reveal">
-      <h1 class="section-title">Contact <span class="gradient-text">Us</span></h1>
-      <p class="section-subtitle">We'd love to hear from you!</p>
-    </div>
-    <div class="row g-4">
-      <div class="col-lg-4">
-        <div class="card-premium p-4 mb-3 d-flex align-items-center gap-3">
-          <div class="stat-icon-dash"><i class="bi bi-telephone"></i></div>
-          <div>
-            <div class="fw-semibold">Phone</div>
-            <div class="text-muted small">+91 98765 43210</div>
-          </div>
+<section class="contact-page section-pad">
+    <div class="container">
+
+        <!-- Page Header -->
+        <div class="contact-header mb-5">
+            <span class="contact-eyebrow">
+                <i class="bi bi-chat-dots-fill"></i>
+                GET IN TOUCH
+            </span>
+
+            <h1>Let's Start a <span class="gradient-text">Conversation</span></h1>
+
+            <p>
+                Have questions about placements or opportunities?
+                Our team is happy to help you.
+            </p>
         </div>
-        <div class="card-premium p-4 mb-3 d-flex align-items-center gap-3">
-          <div class="stat-icon-dash"><i class="bi bi-envelope"></i></div>
-          <div>
-            <div class="fw-semibold">Email</div>
-            <div class="text-muted small">support@placepro.com</div>
-          </div>
-        </div>
-        <div class="card-premium p-4 d-flex align-items-center gap-3">
-          <div class="stat-icon-dash"><i class="bi bi-geo-alt"></i></div>
-          <div>
-            <div class="fw-semibold">Address</div>
-            <div class="text-muted small">University College of Engineering, Nagercoil, Tamil Nadu, India</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-8">
-        <div class="card-premium p-4">
-          <form method="post" class="needs-validation" novalidate>
-            {% csrf_token %}
-            <div class="row g-3">
-              <div class="col-md-6">{{ form.name }}</div>
-              <div class="col-md-6">{{ form.email }}</div>
-              <div class="col-12">{{ form.subject }}</div>
-              <div class="col-12">{{ form.message }}</div>
+
+        <div class="row g-4">
+
+            <!-- Contact Information -->
+            <div class="col-lg-4">
+
+                <div class="contact-info-card">
+
+                    <h4>Contact Information</h4>
+                    <p class="contact-info-subtitle">
+                        Reach out to us through the details below.
+                    </p>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <div>
+                            <h6>Phone Number</h6>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <div>
+                            <h6>Email Address</h6>
+                            <p>support@placepro.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+                        <div>
+                            <h6>Our Location</h6>
+                            <p>
+                                University College of Engineering,
+                                Nagercoil, Tamil Nadu, India
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-bottom">
+                        <i class="bi bi-headset"></i>
+                        <span>We're here to support your placement journey.</span>
+                    </div>
+
+                </div>
             </div>
-            <button type="submit" class="btn btn-gradient mt-4 px-4">Send Message</button>
-          </form>
+
+            <!-- Contact Form -->
+            <div class="col-lg-8">
+                <div class="contact-form-card">
+
+                    <div class="contact-form-heading">
+                        <h4>Send Us a Message</h4>
+                        <p>Fill out the form and we'll get back to you.</p>
+                    </div>
+
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <div class="row g-4">
+
+                            <div class="col-md-6">
+                                <label class="contact-field-label">Full Name</label>
+                                {{ form.name }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="contact-field-label">Email Address</label>
+                                {{ form.email }}
+                            </div>
+
+                            <div class="col-12">
+                                <label class="contact-field-label">Subject</label>
+                                {{ form.subject }}
+                            </div>
+
+                            <div class="col-12">
+                                <label class="contact-field-label">Your Message</label>
+                                {{ form.message }}
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="contact-submit-btn mt-4">
+                            Send Message
+                            <i class="bi bi-send-fill"></i>
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+
         </div>
-      </div>
     </div>
-  </div>
 </section>
 {% endblock %}

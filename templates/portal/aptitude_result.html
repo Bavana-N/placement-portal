@@ -1,38 +1,87 @@
 
 {% extends 'base.html' %}
-{% block title %}Test Result{% endblock %}
+{% block title %}Test Result | PlacePro{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="card p-4 text-center">
-        <h2>Test Completed!</h2>
-        <h4>{{ attempt.test.title }}</h4>
+<section class="result-page">
+    <div class="container py-5">
 
-        <h1 class="display-4 text-success mt-3">
-            {{ attempt.score }} / {{ attempt.total_marks }}
-        </h1>
+        <div class="result-card">
 
-        <h3>{{ attempt.percentage }}%</h3>
+            <!-- Success Header -->
+            <div class="result-success-icon">
+                <i class="bi bi-check-lg"></i>
+            </div>
 
-        <p>
-            Correct Answers: {{ attempt.score }}<br>
-            Wrong or Unanswered:
-            {{ attempt.total_marks|add:"-"|add:attempt.score }}
-        </p>
+            <span class="result-label">ASSESSMENT COMPLETED</span>
 
-        <p>
-            Completed on: {{ attempt.attempted_on|date:"d M Y, h:i A" }}
-        </p>
+            <h2>Congratulations!</h2>
 
-        <a href="{% url 'dashboard' %}"
-           class="btn btn-primary mt-3">
-            Go to Dashboard
-        </a>
+            <p class="result-subtitle">
+                You have successfully completed your aptitude test.
+            </p>
 
-        <a href="{% url 'aptitude_tests' %}"
-           class="btn btn-outline-secondary mt-2">
-            More Tests
-        </a>
+            <div class="result-test-name">
+                <i class="bi bi-journal-check"></i>
+                {{ attempt.test.title }}
+            </div>
+
+            <!-- Score -->
+            <div class="result-score-section">
+                <span>Your Final Score</span>
+
+                <h1>{{ attempt.score }}
+                    <small>/ {{ attempt.total_marks }}</small>
+                </h1>
+
+                <div class="result-percentage">
+                    {{ attempt.percentage }}%
+                </div>
+            </div>
+
+            <!-- Result Statistics -->
+            <div class="result-stats">
+
+                <div class="result-stat-box">
+                    <div class="result-stat-icon correct">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <h4>{{ attempt.score }}</h4>
+                    <p>Correct Answers</p>
+                </div>
+
+                <div class="result-stat-box">
+                    <div class="result-stat-icon wrong">
+                        <i class="bi bi-x-circle-fill"></i>
+                    </div>
+                    <h4>{{ attempt.wrong_count }}</h4>
+                    <p>Wrong or Unanswered</p>
+                </div>
+
+            </div>
+
+            <!-- Completion Date -->
+            <div class="result-date">
+                <i class="bi bi-calendar-check"></i>
+                Completed on:
+                <strong>{{ attempt.attempted_on|date:"d M Y, h:i A" }}</strong>
+            </div>
+
+            <!-- Actions -->
+            <div class="result-actions">
+                <a href="{% url 'dashboard' %}" class="result-dashboard-btn">
+                    <i class="bi bi-grid"></i>
+                    Go to Dashboard
+                </a>
+
+                <a href="{% url 'aptitude_tests' %}" class="result-more-btn">
+                    <i class="bi bi-arrow-repeat"></i>
+                    Try More Tests
+                </a>
+            </div>
+
+        </div>
+
     </div>
-</div>
+</section>
 {% endblock %}
