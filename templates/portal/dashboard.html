@@ -150,8 +150,8 @@
                         <div class="application-row">
                             <div class="application-company-icon">
                                 {% if app.job.company.logo %}
-                                <img src="{{ app.job.company.logo.url }}" alt="{{ app.job.company.name }} Logo">
-                                {% else %}
+                                <img src="{% static 'images/company_logos/' %}{{ application.job.company.logo.name|cut:'company_logos/' }}"
+                                    alt="{{ application.job.company.name }} Logo"> {% else %}
                                 {{ app.job.company.name|slice:":1" }}
                                 {% endif %}
                             </div>
