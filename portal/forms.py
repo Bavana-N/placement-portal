@@ -23,6 +23,10 @@ class RegisterForm(UserCreationForm):
 
 
 class ApplicationForm(forms.ModelForm):
+    resume = forms.FileField(
+    required=False,
+    widget=forms.ClearableFileInput(attrs={'class': 'form-control'})
+    )
     class Meta:
         model = Application
         fields = ['full_name', 'email', 'phone', 'resume', 'cover_letter']

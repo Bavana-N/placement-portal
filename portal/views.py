@@ -162,12 +162,13 @@ def apply_job(request, slug):
     if request.method == 'POST' and not already_applied:
         form = ApplicationForm(request.POST, request.FILES)
         if form.is_valid():
-            application = form.save(commit=False)
-            application.applicant = request.user
-            application.job = job
-            application.save()
-            messages.success(request, "Your application has been submitted successfully!")
-            return redirect('apply_job', slug=slug)
+           application = form.save(commit=False)
+           application.applicant = request.user
+           application.job = job
+           application.resume = None
+           application.save()
+           messages.success(request, "Your application has been submitted successfully!")
+           return redirect('apply_job', slug=slug)
         else:
             messages.error(request, "Please correct the errors below.")
     else:
