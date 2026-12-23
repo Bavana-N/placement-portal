@@ -1,5 +1,7 @@
+
 {% extends 'base.html' %}
 {% load static %}
+
 {% block title %}Student Dashboard | PlacePro{% endblock %}
 
 {% block content %}
@@ -74,6 +76,7 @@
                 <h2>Welcome back, {{ request.user.first_name|default:request.user.username }}!</h2>
                 <p>Track your applications and stay updated on your placement journey.</p>
             </div>
+
             <div class="d-flex flex-wrap gap-2">
                 <a href="{% url 'resume_analyzer' %}" class="dashboard-secondary-btn">
                     <i class="bi bi-stars"></i> Analyze Resume
@@ -150,8 +153,10 @@
                         <div class="application-row">
                             <div class="application-company-icon">
                                 {% if app.job.company.logo %}
-                                <img src="{% static 'images/company_logos/' %}{{ application.job.company.logo.name|cut:'company_logos/' }}"
-                                    alt="{{ application.job.company.name }} Logo"> {% else %}
+                                <img
+                                    src="{% static 'images/company_logos/' %}{{ app.job.company.logo.name|cut:'company_logos/' }}"
+                                    alt="{{ app.job.company.name }} Logo">
+                                {% else %}
                                 {{ app.job.company.name|slice:":1" }}
                                 {% endif %}
                             </div>
@@ -161,8 +166,7 @@
                                 <p>{{ app.job.company.name }} &bull; {{ app.applied_on|timesince }} ago</p>
                             </div>
 
-                            <span
-                                class="badge-soft {% if app.status == 'SELECTED' %}badge-success-soft{% elif app.status == 'REJECTED' %}badge-important{% elif app.status == 'SHORTLISTED' or app.status == 'INTERVIEW' %}badge-teal-soft{% endif %}">
+                            <span class="badge-soft {% if app.status == 'SELECTED' %}badge-success-soft{% elif app.status == 'REJECTED' %}badge-important{% elif app.status == 'SHORTLISTED' or app.status == 'INTERVIEW' %}badge-teal-soft{% endif %}">
                                 {{ app.get_status_display }}
                             </span>
                         </div>
@@ -194,8 +198,10 @@
                         <div class="latest-job-row">
                             <div class="latest-job-icon">
                                 {% if job.company.logo %}
-                                <img src="{% static 'images/company_logos/' %}{{ job.company.logo.name|cut:'company_logos/' }}"
-                                    alt="{{ job.company.name }} Logo"> {% else %}
+                                <img
+                                    src="{% static 'images/company_logos/' %}{{ job.company.logo.name|cut:'company_logos/' }}"
+                                    alt="{{ job.company.name }} Logo">
+                                {% else %}
                                 <i class="bi bi-building"></i>
                                 {% endif %}
                             </div>
@@ -302,16 +308,15 @@
                                 <span>{{ latest_resume_analysis.ats_score }}%</span>
                                 <small>ATS</small>
                             </div>
+
                             <div class="dash-resume-score-meta">
                                 <h6>{{ latest_resume_analysis.original_filename|truncatechars:26 }}</h6>
                                 <p>
                                     {{ latest_resume_analysis.score_label }} &bull;
                                     {{ latest_resume_analysis.job_match_score }}% Job Match
                                 </p>
-                                <span
-                                    class="analyzer-source-pill {% if latest_resume_analysis.is_ai_generated %}source-gemini{% else %}source-local{% endif %}">
-                                    <i
-                                        class="bi {% if latest_resume_analysis.is_ai_generated %}bi-stars{% else %}bi-cpu{% endif %}"></i>
+                                <span class="analyzer-source-pill {% if latest_resume_analysis.is_ai_generated %}source-gemini{% else %}source-local{% endif %}">
+                                    <i class="bi {% if latest_resume_analysis.is_ai_generated %}bi-stars{% else %}bi-cpu{% endif %}"></i>
                                     {{ latest_resume_analysis.get_analysis_source_display }}
                                 </span>
                             </div>
