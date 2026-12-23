@@ -557,7 +557,6 @@ def resume_analyzer(request):
                     analysis_source=result.analysis_source,
                     ai_status_note=result.ai_status_note,
                 )
-                analysis.resume_file.save(original_filename, ContentFile(raw_bytes), save=False)
                 analysis.save()
 
                 messages.success(request, 'Resume analysis completed!')
