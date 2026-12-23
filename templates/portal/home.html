@@ -1,7 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block title %}PlacePro | Your Future Starts Here{% endblock %}
-
 {% block content %}
 
 <!-- ============ HERO ============ -->
@@ -127,8 +126,8 @@
 
             <div class="company-logo-area">
               {% if company.logo %}
-              <img src="{{ company.logo.url }}" alt="{{ company.name }} Logo">
-              {% else %}
+              <img src="{% static 'images/company_logos/' %}{{ company.logo.name|cut:'company_logos/' }}"
+                alt="{{ company.name }} Logo"> {% else %}
               <div class="company-letter">
                 {{ company.name|slice:":1" }}
               </div>
@@ -156,8 +155,8 @@
 
             <div class="company-logo-area">
               {% if company.logo %}
-              <img src="{{ company.logo.url }}" alt="">
-              {% else %}
+              <img src="{% static 'images/company_logos/' %}{{ company.logo.name|cut:'company_logos/' }}" alt=""> {%
+              else %}
               <div class="company-letter">
                 {{ company.name|slice:":1" }}
               </div>
@@ -227,8 +226,8 @@
 
             <div class="job-company-logo">
               {% if job.company.logo %}
-              <img src="{{ job.company.logo.url }}" alt="{{ job.company.name }} Logo">
-              {% else %}
+              <img src="{% static 'images/company_logos/' %}{{ job.company.logo.name|cut:'company_logos/' }}"
+                alt="{{ job.company.name }} Logo"> {% else %}
               <span>{{ job.company.name|slice:":1" }}</span>
               {% endif %}
             </div>
