@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 {% load static %}
 
@@ -93,24 +92,24 @@
         <h4>Recently Added Jobs</h4>
 
         {% for job in recent_jobs %}
-            <div class="admin-list-item">
-                <div class="admin-list-main">
-                    <div class="admin-list-logo">
-                        {% if job.company.logo %}
-                        <img src="{{ job.company.logo.url }}" alt="{{ job.company.name }} Logo">
-                        {% else %}
-                        {{ job.company.name|slice:":1" }}
-                        {% endif %}
-                    </div>
-                    <div>
-                        <strong>{{ job.title }}</strong>
-                        <p>{{ job.company.name }} &bull; {{ job.location }}</p>
-                    </div>
+        <div class="admin-list-item">
+            <div class="admin-list-main">
+                <div class="admin-list-logo">
+                    {% if job.company.logo %}
+                    <img src="{{ job.company.logo.url }}" alt="{{ job.company.name }} Logo">
+                    {% else %}
+                    {{ job.company.name|slice:":1" }}
+                    {% endif %}
                 </div>
-                <span class="admin-list-label">{{ job.get_job_type_display }}</span>
+                <div>
+                    <strong>{{ job.title }}</strong>
+                    <p>{{ job.company.name }} &bull; {{ job.location }}</p>
+                </div>
             </div>
+            <span class="admin-list-label">{{ job.get_job_type_display }}</span>
+        </div>
         {% empty %}
-            <p>No jobs have been added yet.</p>
+        <p>No jobs have been added yet.</p>
         {% endfor %}
     </div>
 
@@ -119,26 +118,28 @@
         <h4>Recent Applications</h4>
 
         {% for application in recent_applications %}
-            <div class="admin-list-item">
-                <div class="admin-list-main">
-                    <div class="admin-list-logo">
-                        {% if application.job.company.logo %}
-                        <img src="{{ application.job.company.logo.url }}" alt="{{ application.job.company.name }} Logo">
-                        {% else %}
-                        {{ application.job.company.name|slice:":1" }}
-                        {% endif %}
-                    </div>
-                    <div>
-                        <strong>{{ application.full_name|default:application.applicant.username }}</strong>
-                        <p>{{ application.job.title }} &bull; {{ application.job.company.name }}</p>
-                    </div>
+        <div class="admin-list-item">
+            <div class="admin-list-main">
+                <div class="admin-list-logo">
+                    {% if application.job.company.logo %}
+                    <img src="{% static 'images/company_logos/' %}{{ application.job.company.logo.name|cut:'company_logos/' }}"
+                        alt="{{ application.job.company.name }} Logo"><img src="{{ application.job.company.logo.url }}"
+                        alt="{{ application.job.company.name }} Logo">
+                    {% else %}
+                    {{ application.job.company.name|slice:":1" }}
+                    {% endif %}
                 </div>
-                <span class="admin-list-label">
-                    {{ application.get_status_display }}
-                </span>
+                <div>
+                    <strong>{{ application.full_name|default:application.applicant.username }}</strong>
+                    <p>{{ application.job.title }} &bull; {{ application.job.company.name }}</p>
+                </div>
             </div>
+            <span class="admin-list-label">
+                {{ application.get_status_display }}
+            </span>
+        </div>
         {% empty %}
-            <p>No applications have been received yet.</p>
+        <p>No applications have been received yet.</p>
         {% endfor %}
     </div>
 
