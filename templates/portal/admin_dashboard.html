@@ -123,9 +123,7 @@
                 <div class="admin-list-logo">
                     {% if application.job.company.logo %}
                     <img src="{% static 'images/company_logos/' %}{{ application.job.company.logo.name|cut:'company_logos/' }}"
-                        alt="{{ application.job.company.name }} Logo"><img src="{{ application.job.company.logo.url }}"
-                        alt="{{ application.job.company.name }} Logo">
-                    {% else %}
+                        alt="{{ application.job.company.name }} Logo"> {% else %}
                     {{ application.job.company.name|slice:":1" }}
                     {% endif %}
                 </div>
