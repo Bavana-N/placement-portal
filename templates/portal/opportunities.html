@@ -42,7 +42,7 @@
                 <select name="job_type" class="job-search-select">
                     <option value="">All Job Types</option>
                     {% for value, label in job_types %}
-                    <option value="{{ value }}" {% if job_type==value %}selected{% endif %}>
+                    <option value="{{ value }}" {% if job_type == value %}selected{% endif %}>
                         {{ label }}
                     </option>
                     {% endfor %}
