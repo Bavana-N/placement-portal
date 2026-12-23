@@ -27,3 +27,6 @@ media/analyzed_resumes/
 
 # System files
 .DS_Store
+
+# Local backup
+media_backup/
