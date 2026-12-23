@@ -138,7 +138,7 @@
                     <select name="industry" class="form-select company-industry-select">
                         <option value="">All Industries</option>
                         {% for value, label in industries %}
-                        <option value="{{ value }}" {% if selected_industry == value %}selected{% endif %}>
+                        <option value="{{ value }}" {% if selected_industry==value %}selected{% endif %}>
                             {{ label }}
                         </option>
                         {% endfor %}
@@ -172,8 +172,9 @@
                     <div class="company-card-top">
                         <div class="company-logo-badge">
                             {% if company.logo %}
-                            <img src="{{ company.logo.url }}" alt="{{ company.name }} Logo"
-                                class="company-logo-{{ company.name|slugify }}"> {% else %}
+                            <img src="{% static 'images/company_logos/' %}{{ company.logo.name|cut:'company_logos/' }}"
+                                alt="{{ company.name }} Logo" class="company-logo-{{ company.name|slugify }}">
+                            {% else %}
                             <span>{{ company.name|slice:":1" }}</span>
                             {% endif %}
                         </div>
