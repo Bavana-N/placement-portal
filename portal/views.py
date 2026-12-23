@@ -1,6 +1,7 @@
 import os
 import secrets
-
+import logging
+logger = logging.getLogger(__name__)
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth import login, logout, authenticate
@@ -565,8 +566,12 @@ def resume_analyzer(request):
             except (ResumeValidationError, ResumeExtractionError) as exc:
                 form.add_error('resume_file', str(exc))
                 messages.error(request, str(exc))
-            except OSError:
-                messages.error(request, 'Could not read the selected resume file. Please re-upload your resume.')
+            except OSError as exc:
+                logger.exception("Resume Analyzer file operation failed")
+                messages.error(
+                    request,
+                    f'Resume file operation failed: {exc.__class__.__name__}'
+    )
         else:
             messages.error(request, 'Please check the form errors below.')
     else:
