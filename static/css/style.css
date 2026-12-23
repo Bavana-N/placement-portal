@@ -1225,6 +1225,7 @@ h6 {
     color: #1762C5;
     font-size: 12px;
     font-weight: 600;
+    margin-top:10px;
 }
 
 .company-view-link:hover {
@@ -1282,19 +1283,20 @@ h6 {
 
 .company-slide {
     flex: 0 0 170px;
-    width: 170px;
+    width: 200px;
 }
 
 .company-slide .company-card {
-    min-height: 150px;
+    height: 50px;;
+    min-height: 50px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     background: #fff;
     border: 1px solid #E5EAF3;
     border-radius: 16px;
-    padding: 18px;
+    padding: 12px 14px 14px;
     box-shadow: 0 5px 18px rgba(16, 24, 40, 0.05);
     transition: transform .3s ease, box-shadow .3s ease;
 }
@@ -12884,4 +12886,34 @@ body .placepro-navbar .nav-profile {
     body .placepro-navbar .brand-text {
         font-size: 21px;
     }
+}
+/* Reduce white space in homepage company cards */
+.company-slide .company-logo-area {
+    height: 120px;
+    padding: 5px;
+    margin-bottom: 5px;
+}
+
+.company-slide .company-logo-area img {
+    height: 110px;
+}
+.company-slide .company-card h3 {
+    margin-bottom: 12px;
+}
+
+.company-slide .company-card .btn {
+    margin-top: 4px;
+}
+.company-slide .company-name {
+    margin-top:0;
+    transform: translateY(10px);
+}
+.announcement-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.announcement-footer {
+    margin-top: auto;
 }

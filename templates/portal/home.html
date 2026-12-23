@@ -22,7 +22,7 @@
           <a href="{% url 'opportunities' %}" class="btn btn-gradient btn-lg px-4">
             Explore Jobs →
           </a>
-          <a href="{% url 'companies' %}" class="btn btn-outline-light btn-lg px-4">
+          <a href="{% url 'about' %}" class="btn btn-outline-light btn-lg px-4">
             Learn More
           </a>
         </div>
@@ -138,7 +138,7 @@
             <h6 class="company-name">{{ company.name }}</h6>
 
             <a href="{% url 'company_detail' company.slug %}" class="company-view-link">
-              View Company →
+              View Company
             </a>
 
           </div>
@@ -168,7 +168,7 @@
 
             <a href="{% url 'company_detail' company.slug %}" class="company-view-link" tabindex="-1"
               aria-hidden="true">
-              View Company →
+              View Company
             </a>
 
           </div>

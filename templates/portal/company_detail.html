@@ -1,5 +1,6 @@
 
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}{{ company.name }} | PlacePro{% endblock %}
 
@@ -11,9 +12,10 @@
 
             <div class="company-detail-logo">
                 {% if company.logo %}
-                <img src="{{ company.logo.url }}" alt="{{ company.name }} Logo">
+                    <img src="{% static 'images/company_logos/' %}{{ company.logo.name|cut:'company_logos/' }}"
+                         alt="{{ company.name }} Logo">
                 {% else %}
-                <span>{{ company.name|slice:":1" }}</span>
+                    <span>{{ company.name|slice:":1" }}</span>
                 {% endif %}
             </div>
 
@@ -114,9 +116,7 @@
                     </p>
 
                     {% if company.website %}
-                    <a href="{{ company.website }}"
-                       target="_blank"
-                       rel="noopener noreferrer"
+                    <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer"
                        class="company-website-link">
                         <i class="bi bi-globe"></i>
                         Visit Official Website
@@ -166,8 +166,7 @@
                                 </div>
                             </div>
 
-                            <a href="{% url 'apply_job' job.slug %}"
-                               class="company-job-apply-btn">
+                            <a href="{% url 'apply_job' job.slug %}" class="company-job-apply-btn">
                                 Apply Now
                                 <i class="bi bi-arrow-right"></i>
                             </a>
@@ -198,14 +197,12 @@
                     <h4>Quick Actions</h4>
                     <p>Continue exploring career opportunities through PlacePro.</p>
 
-                    <a href="{% url 'opportunities' %}"
-                       class="company-sidebar-primary-btn">
+                    <a href="{% url 'opportunities' %}" class="company-sidebar-primary-btn">
                         <i class="bi bi-search"></i>
                         Browse All Jobs
                     </a>
 
-                    <a href="{% url 'companies' %}"
-                       class="company-sidebar-secondary-btn">
+                    <a href="{% url 'companies' %}" class="company-sidebar-secondary-btn">
                         <i class="bi bi-arrow-left"></i>
                         Back to Companies
                     </a>
