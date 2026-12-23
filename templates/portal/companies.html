@@ -138,7 +138,7 @@
                     <select name="industry" class="form-select company-industry-select">
                         <option value="">All Industries</option>
                         {% for value, label in industries %}
-                        <option value="{{ value }}" {% if selected_industry==value %}selected{% endif %}>
+                        <option value="{{ value }}" {% if selected_industry == value %}selected{% endif %}>
                             {{ label }}
                         </option>
                         {% endfor %}
