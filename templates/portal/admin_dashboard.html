@@ -96,8 +96,8 @@
             <div class="admin-list-main">
                 <div class="admin-list-logo">
                     {% if job.company.logo %}
-                    <img src="{{ job.company.logo.url }}" alt="{{ job.company.name }} Logo">
-                    {% else %}
+                    <img src="{% static 'images/company_logos/' %}{{ application.job.company.logo.name|cut:'company_logos/' }}"
+                        alt="{{ application.job.company.name }} Logo"> {% else %}
                     {{ job.company.name|slice:":1" }}
                     {% endif %}
                 </div>
