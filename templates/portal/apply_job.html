@@ -1,5 +1,5 @@
-
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Apply | {{ job.title }} | PlacePro{% endblock %}
 
 {% block content %}
@@ -19,8 +19,8 @@
             <aside class="apply-job-card reveal">
                 <div class="apply-company-logo">
                     {% if job.company.logo %}
-                    <img src="{{ job.company.logo.url }}" alt="{{ job.company.name }} Logo">
-                    {% else %}
+                    <img src="{% static 'images/company_logos/' %}{{ job.company.logo.name|cut:'company_logos/' }}"
+                        alt="{{ job.company.name }} Logo"> {% else %}
                     {{ job.company.name|slice:":1" }}
                     {% endif %}
                 </div>
@@ -87,7 +87,8 @@
                         <i class="bi bi-check-lg"></i>
                     </div>
                     <h4>Application Already Submitted!</h4>
-                    <p>You have already applied for this job. We'll notify you once there's an update on your application.</p>
+                    <p>You have already applied for this job. We'll notify you once there's an update on your
+                        application.</p>
                     <a href="{% url 'dashboard' %}" class="apply-submit-btn">
                         Go to Dashboard <i class="bi bi-arrow-right"></i>
                     </a>
@@ -95,8 +96,7 @@
 
                 {% else %}
 
-                <form method="post" enctype="multipart/form-data"
-                      class="apply-form" novalidate>
+                <form method="post" enctype="multipart/form-data" class="apply-form" novalidate>
                     {% csrf_token %}
 
                     {% if form.non_field_errors %}

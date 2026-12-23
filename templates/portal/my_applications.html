@@ -1,5 +1,5 @@
-
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}My Applications | PlacePro{% endblock %}
 
 {% block content %}
@@ -76,7 +76,8 @@
 
                 <div class="application-company-icon">
                     {% if application.job.company.logo %}
-                    <img src="{{ application.job.company.logo.url }}" alt="{{ application.job.company.name }} Logo">
+                    <img src="{% static 'images/company_logos/' %}{{ application.job.company.logo.name|cut:'company_logos/' }}"
+                        alt="{{ application.job.company.name }} Logo">
                     {% else %}
                     {{ application.job.company.name|slice:":1" }}
                     {% endif %}
@@ -104,25 +105,25 @@
 
                 <div class="application-history-status">
                     {% if application.status == 'SELECTED' %}
-                        <span class="application-status selected">
-                            <i class="bi bi-check-circle"></i> Selected
-                        </span>
+                    <span class="application-status selected">
+                        <i class="bi bi-check-circle"></i> Selected
+                    </span>
                     {% elif application.status == 'SHORTLISTED' %}
-                        <span class="application-status shortlisted">
-                            <i class="bi bi-star"></i> Shortlisted
-                        </span>
+                    <span class="application-status shortlisted">
+                        <i class="bi bi-star"></i> Shortlisted
+                    </span>
                     {% elif application.status == 'INTERVIEW' %}
-                        <span class="application-status interview">
-                            <i class="bi bi-calendar-event"></i> Interview Scheduled
-                        </span>
+                    <span class="application-status interview">
+                        <i class="bi bi-calendar-event"></i> Interview Scheduled
+                    </span>
                     {% elif application.status == 'REJECTED' %}
-                        <span class="application-status rejected">
-                            <i class="bi bi-x-circle"></i> Rejected
-                        </span>
+                    <span class="application-status rejected">
+                        <i class="bi bi-x-circle"></i> Rejected
+                    </span>
                     {% else %}
-                        <span class="application-status pending">
-                            <i class="bi bi-hourglass-split"></i> Pending
-                        </span>
+                    <span class="application-status pending">
+                        <i class="bi bi-hourglass-split"></i> Pending
+                    </span>
                     {% endif %}
                 </div>
 

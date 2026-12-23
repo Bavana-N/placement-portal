@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}{{ analysis.original_filename }} | Resume Analysis | PlacePro{% endblock %}
 
 {% block content %}
@@ -11,7 +12,8 @@
         <div class="analyzer-result-title-block">
           <div class="analyzer-result-badges">
             <span class="analyzer-file-badge">{{ analysis.file_type }}</span>
-            <span class="analyzer-source-pill {% if analysis.is_ai_generated %}source-gemini{% else %}source-local{% endif %}">
+            <span
+              class="analyzer-source-pill {% if analysis.is_ai_generated %}source-gemini{% else %}source-local{% endif %}">
               <i class="bi {% if analysis.is_ai_generated %}bi-stars{% else %}bi-cpu{% endif %}"></i>
               {{ analysis.get_analysis_source_display }}
             </span>
@@ -24,14 +26,16 @@
 
           <p class="analyzer-result-target">
             {% if analysis.target_job %}
-              {% if analysis.target_job.company.logo %}
-              <img src="{{ analysis.target_job.company.logo.url }}" alt="{{ analysis.target_job.company.name }}" class="analyzer-target-logo">
-              {% endif %}
-              Compared against <strong>{{ analysis.target_job.title }}</strong> at {{ analysis.target_job.company.name }}
+            {% if analysis.target_job.company.logo %}
+            <img
+              src="{% static 'images/company_logos/' %}{{ analysis.target_job.company.logo.name|cut:'company_logos/' }}"
+              alt="{{ analysis.target_job.company.name }}" class="analyzer-target-logo">
+            {% endif %}
+            Compared against <strong>{{ analysis.target_job.title }}</strong> at {{ analysis.target_job.company.name }}
             {% elif analysis.target_role %}
-              Target Role: <strong>{{ analysis.target_role }}</strong>
+            Target Role: <strong>{{ analysis.target_role }}</strong>
             {% else %}
-              Evaluated for <strong>General Placement Readiness</strong>
+            Evaluated for <strong>General Placement Readiness</strong>
             {% endif %}
             &bull; {{ analysis.word_count }} words analyzed
           </p>
@@ -48,14 +52,9 @@
           <a href="{% url 'dashboard' %}" class="analyzer-hero-btn">
             <i class="bi bi-grid-1x2"></i> Dashboard
           </a>
-          <button
-            type="button"
-            class="analyzer-hero-btn-danger"
-            data-bs-toggle="modal"
-            data-bs-target="#deleteAnalysisModal"
-            data-delete-url="{% url 'resume_analysis_delete' analysis.id %}"
-            data-file-name="{{ analysis.original_filename }}"
-          >
+          <button type="button" class="analyzer-hero-btn-danger" data-bs-toggle="modal"
+            data-bs-target="#deleteAnalysisModal" data-delete-url="{% url 'resume_analysis_delete' analysis.id %}"
+            data-file-name="{{ analysis.original_filename }}">
             <i class="bi bi-trash3"></i> Delete
           </button>
         </div>
@@ -75,10 +74,7 @@
             <circle class="analyzer-gauge-bg" cx="60" cy="60" r="52"></circle>
             <circle
               class="analyzer-gauge-fill {% if analysis.ats_score >= 80 %}gauge-teal{% elif analysis.ats_score >= 60 %}gauge-indigo{% else %}gauge-amber{% endif %}"
-              cx="60" cy="60" r="52"
-              stroke-dasharray="326.73"
-              stroke-dashoffset="326.73"
-            ></circle>
+              cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
           </svg>
           <div class="analyzer-gauge-center">
             <strong class="analyzer-score-counter" data-target="{{ analysis.ats_score }}">0</strong>
@@ -107,15 +103,9 @@
         </div>
 
         <div class="progress analyzer-match-progress">
-          <div
-            class="progress-bar analyzer-animated-bar"
-            role="progressbar"
-            style="width: 0%"
-            data-target-width="{{ analysis.job_match_score }}%"
-            aria-valuenow="{{ analysis.job_match_score }}"
-            aria-valuemin="0"
-            aria-valuemax="100"
-          ></div>
+          <div class="progress-bar analyzer-animated-bar" role="progressbar" style="width: 0%"
+            data-target-width="{{ analysis.job_match_score }}%" aria-valuenow="{{ analysis.job_match_score }}"
+            aria-valuemin="0" aria-valuemax="100"></div>
         </div>
 
         <div class="analyzer-match-stats">
@@ -177,15 +167,9 @@
               <span>{{ item.score }} / {{ item.max }} pts</span>
             </div>
             <div class="progress analyzer-breakdown-track">
-              <div
-                class="progress-bar analyzer-animated-bar"
-                role="progressbar"
-                style="width: 0%"
-                data-target-width="{% widthratio item.score item.max 100 %}%"
-                aria-valuenow="{{ item.score }}"
-                aria-valuemin="0"
-                aria-valuemax="{{ item.max }}"
-              ></div>
+              <div class="progress-bar analyzer-animated-bar" role="progressbar" style="width: 0%"
+                data-target-width="{% widthratio item.score item.max 100 %}%" aria-valuenow="{{ item.score }}"
+                aria-valuemin="0" aria-valuemax="{{ item.max }}"></div>
             </div>
             <p>{{ item.details }}</p>
           </div>
@@ -241,7 +225,8 @@
             {% for skill in analysis.missing_skills %}
             <span class="analyzer-chip chip-missing"><i class="bi bi-plus"></i> {{ skill }}</span>
             {% empty %}
-            <span class="text-success small fw-semibold"><i class="bi bi-check-circle me-1"></i>All target skills matched!</span>
+            <span class="text-success small fw-semibold"><i class="bi bi-check-circle me-1"></i>All target skills
+              matched!</span>
             {% endfor %}
           </div>
         </div>
@@ -328,27 +313,23 @@
                 <strong>{{ item.original_filename|truncatechars:28 }}</strong>
               </td>
               <td>
-                {% if item.target_job %}{{ item.target_job.title }}{% elif item.target_role %}{{ item.target_role }}{% else %}General Readiness{% endif %}
+                {% if item.target_job %}{{ item.target_job.title }}{% elif item.target_role %}{{ item.target_role }}{%
+                else %}General Readiness{% endif %}
               </td>
               <td><strong>{{ item.ats_score }}/100</strong></td>
               <td>{{ item.job_match_score }}%</td>
               <td>
-                <span class="analyzer-source-pill {% if item.is_ai_generated %}source-gemini{% else %}source-local{% endif %}">
+                <span
+                  class="analyzer-source-pill {% if item.is_ai_generated %}source-gemini{% else %}source-local{% endif %}">
                   {% if item.is_ai_generated %}Gemini AI{% else %}Local Fallback{% endif %}
                 </span>
               </td>
               <td>{{ item.created_at|date:"d M Y" }}</td>
               <td class="text-end">
                 <a href="{% url 'resume_analysis_detail' item.id %}" class="student-view-link me-2">Open</a>
-                <button
-                  type="button"
-                  class="analyzer-delete-trigger"
-                  data-bs-toggle="modal"
-                  data-bs-target="#deleteAnalysisModal"
-                  data-delete-url="{% url 'resume_analysis_delete' item.id %}"
-                  data-file-name="{{ item.original_filename }}"
-                  title="Delete analysis"
-                >
+                <button type="button" class="analyzer-delete-trigger" data-bs-toggle="modal"
+                  data-bs-target="#deleteAnalysisModal" data-delete-url="{% url 'resume_analysis_delete' item.id %}"
+                  data-file-name="{{ item.original_filename }}" title="Delete analysis">
                   <i class="bi bi-trash3"></i>
                 </button>
               </td>
@@ -364,7 +345,8 @@
 </section>
 
 <!-- Delete Confirmation Modal -->
-<div class="modal fade" id="deleteAnalysisModal" tabindex="-1" aria-labelledby="deleteAnalysisModalLabel" aria-hidden="true">
+<div class="modal fade" id="deleteAnalysisModal" tabindex="-1" aria-labelledby="deleteAnalysisModalLabel"
+  aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content analyzer-modal">
       <div class="modal-header border-0">
@@ -373,7 +355,8 @@
       </div>
       <div class="modal-body pt-0">
         <p class="text-muted mb-0">
-          Are you sure you want to delete the analysis report for <strong id="deleteModalFileName">this resume</strong>? This action cannot be undone.
+          Are you sure you want to delete the analysis report for <strong id="deleteModalFileName">this resume</strong>?
+          This action cannot be undone.
         </p>
       </div>
       <div class="modal-footer border-0">

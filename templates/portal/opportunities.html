@@ -1,5 +1,5 @@
-
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Job Opportunities | PlacePro{% endblock %}
 
 {% block content %}
@@ -25,8 +25,7 @@
                 <label>Search Jobs</label>
                 <div class="job-search-input">
                     <i class="bi bi-search"></i>
-                    <input type="text" name="q" value="{{ query }}"
-                           placeholder="Job title, skills, company...">
+                    <input type="text" name="q" value="{{ query }}" placeholder="Job title, skills, company...">
                 </div>
             </div>
 
@@ -34,8 +33,7 @@
                 <label>Location</label>
                 <div class="job-search-input">
                     <i class="bi bi-geo-alt"></i>
-                    <input type="text" name="location" value="{{ location }}"
-                           placeholder="Enter location">
+                    <input type="text" name="location" value="{{ location }}" placeholder="Enter location">
                 </div>
             </div>
 
@@ -44,7 +42,7 @@
                 <select name="job_type" class="job-search-select">
                     <option value="">All Job Types</option>
                     {% for value, label in job_types %}
-                    <option value="{{ value }}" {% if job_type == value %}selected{% endif %}>
+                    <option value="{{ value }}" {% if job_type==value %}selected{% endif %}>
                         {{ label }}
                     </option>
                     {% endfor %}
@@ -55,8 +53,7 @@
                 <label>Experience</label>
                 <div class="job-search-input">
                     <i class="bi bi-clock-history"></i>
-                    <input type="text" name="experience" value="{{ experience }}"
-                           placeholder="e.g. 0-2, 1-3">
+                    <input type="text" name="experience" value="{{ experience }}" placeholder="e.g. 0-2, 1-3">
                 </div>
             </div>
 
@@ -79,7 +76,8 @@
                 <p>Explore the latest openings from companies.</p>
             </div>
             <span class="job-results-label">
-                <i class="bi bi-briefcase"></i> {{ page_obj.paginator.count }} Job{{ page_obj.paginator.count|pluralize }}
+                <i class="bi bi-briefcase"></i> {{ page_obj.paginator.count }} Job{{ page_obj.paginator.count|pluralize
+                }}
             </span>
         </div>
 
@@ -91,8 +89,8 @@
                 <div class="opportunity-card-top">
                     <div class="opportunity-company-icon">
                         {% if job.company.logo %}
-                        <img src="{{ job.company.logo.url }}" alt="{{ job.company.name }} Logo">
-                        {% else %}
+                        <img src="{% static 'images/company_logos/' %}{{ job.company.logo.name|cut:'company_logos/' }}"
+                            alt="{{ job.company.name }} Logo"> {% else %}
                         {{ job.company.name|slice:":1" }}
                         {% endif %}
                     </div>
@@ -162,7 +160,7 @@
                 {% if page_obj.has_previous %}
                 <li class="page-item">
                     <a class="page-link"
-                       href="?page={{ page_obj.previous_page_number }}&q={{ query|urlencode }}&location={{ location|urlencode }}&job_type={{ job_type|urlencode }}&experience={{ experience|urlencode }}">
+                        href="?page={{ page_obj.previous_page_number }}&q={{ query|urlencode }}&location={{ location|urlencode }}&job_type={{ job_type|urlencode }}&experience={{ experience|urlencode }}">
                         <i class="bi bi-chevron-left"></i> Previous
                     </a>
                 </li>
@@ -171,7 +169,7 @@
                 {% for num in page_obj.paginator.page_range %}
                 <li class="page-item {% if page_obj.number == num %}active{% endif %}">
                     <a class="page-link"
-                       href="?page={{ num }}&q={{ query|urlencode }}&location={{ location|urlencode }}&job_type={{ job_type|urlencode }}&experience={{ experience|urlencode }}">
+                        href="?page={{ num }}&q={{ query|urlencode }}&location={{ location|urlencode }}&job_type={{ job_type|urlencode }}&experience={{ experience|urlencode }}">
                         {{ num }}
                     </a>
                 </li>
@@ -180,7 +178,7 @@
                 {% if page_obj.has_next %}
                 <li class="page-item">
                     <a class="page-link"
-                       href="?page={{ page_obj.next_page_number }}&q={{ query|urlencode }}&location={{ location|urlencode }}&job_type={{ job_type|urlencode }}&experience={{ experience|urlencode }}">
+                        href="?page={{ page_obj.next_page_number }}&q={{ query|urlencode }}&location={{ location|urlencode }}&job_type={{ job_type|urlencode }}&experience={{ experience|urlencode }}">
                         Next <i class="bi bi-chevron-right"></i>
                     </a>
                 </li>
