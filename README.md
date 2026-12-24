@@ -1,21 +1,15 @@
 # 🎓 PlacePro – College Placement Management System
 
-<p align="center">
-  <b>Connecting Students with Opportunities | Simplifying Campus Recruitment</b>
-</p>
+### Connecting Students with Opportunities | Simplifying Campus Recruitment
 
-<p align="center">
-  ![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
-  ![Django](https://img.shields.io/badge/Django-6.0-092E20?style=for-the-badge&logo=django&logoColor=white)
-  ![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-  ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
-</p>
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-6.0-092E20?style=for-the-badge&logo=django&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
 
-<p align="center">
-  🌐 **Live Demo:** https://placement-portal-brown.vercel.app/
-  <br/>
-  💻 **GitHub Repository:** https://github.com/Bavana-N/placement-portal
-</p>
+🌐 **Live Demo:** https://placement-portal-brown.vercel.app/
+
+💻 **GitHub Repository:** https://github.com/Bavana-N/placement-portal
 
 ---
 
@@ -34,26 +28,30 @@ Placement administrators can manage companies, job postings, applications, inter
 ## ✨ Key Features
 
 ### 👨‍🎓 Student Portal
-- Secure Student Registration and Login
-- Personal Profile Management
-- Resume Upload and Management
-- Browse and Apply for Job Opportunities
-- Application Status Tracking
-- Notifications and Updates
+
+- 🔐 Secure Student Registration and Login
+- 👤 Personal Profile Management
+- 📄 Resume Upload and Management
+- 🔍 Browse Available Job Opportunities
+- 💼 Apply for Suitable Job Openings
+- 📊 Application Status Tracking
+- 🔔 Notifications and Updates
 
 ### 🤖 AI-Powered Features
-- AI-Based Resume Analyzer
-- ATS-Oriented Resume Evaluation
-- Personalized Job Recommendations
-- Resume Improvement Insights
+
+- 📑 AI-Based Resume Analyzer
+- 🎯 ATS-Oriented Resume Evaluation
+- 💡 Personalized Job Recommendations
+- 📈 Resume Improvement Insights
 
 ### 🏢 Placement Administration
-- Company and Recruiter Management
-- Job Posting and Management
-- Student Application Management
-- Interview Scheduling
-- Placement Analytics Dashboard
-- PDF and Excel Report Generation
+
+- 🏬 Company and Recruiter Management
+- 📢 Job Posting and Management
+- 👥 Student Application Management
+- 📅 Interview Scheduling and Status Tracking
+- 📊 Placement Analytics Dashboard
+- 📥 PDF and Excel Report Generation
 
 ---
 
@@ -64,7 +62,7 @@ Placement administrators can manage companies, job postings, applications, inter
 | Backend | Python, Django |
 | Frontend | HTML5, CSS3, JavaScript |
 | UI Framework | Bootstrap |
-| Database | PostgreSQL, SQLite |
+| Database | PostgreSQL, SQLite (Local Development) |
 | AI Integration | Google Gemini API |
 | Media Storage | Cloudinary |
 | Deployment | Vercel |
@@ -74,46 +72,59 @@ Placement administrators can manage companies, job postings, applications, inter
 
 ## 🖥️ Application Screenshots
 
-Add your actual screenshots inside a `screenshots` folder in the repository.
+Add your actual application screenshots inside a folder named `screenshots` in the repository.
 
 ### 🏠 Home Page
-![Home Page](screenshots/home.png)
+
+![Home Page](https://raw.githubusercontent.com/Bavana-N/placement-portal/main/screenshots/home.png)
 
 ### 📊 Student Dashboard
-![Student Dashboard](screenshots/dashboard.png)
+
+![Student Dashboard](https://raw.githubusercontent.com/Bavana-N/placement-portal/main/screenshots/dashboard.png)
 
 ### 💼 Job Opportunities
-![Opportunities](screenshots/opportunities.png)
+
+![Job Opportunities](https://raw.githubusercontent.com/Bavana-N/placement-portal/main/screenshots/opportunities.png)
 
 ### 🤖 AI Resume Analyzer
-![Resume Analyzer](screenshots/resume-analyzer.png)
+
+![AI Resume Analyzer](https://raw.githubusercontent.com/Bavana-N/placement-portal/main/screenshots/resume-analyzer.png)
 
 ### 🏢 Company Listings
-![Companies](screenshots/companies.png)
+
+![Company Listings](https://raw.githubusercontent.com/Bavana-N/placement-portal/main/screenshots/companies.png)
 
 ---
 
 ## 🔄 How PlacePro Works
 
 ```text
-Student Registration
-        ↓
-Complete Student Profile
-        ↓
-Upload Resume
-        ↓
-Explore Job Opportunities
-        ↓
-Apply for Suitable Jobs
-        ↓
-Track Application Status
-        ↓
-Attend Interviews
+       Student Registration
+                |
+                v
+       Complete Student Profile
+                |
+                v
+          Upload Resume
+                |
+                v
+      Explore Job Opportunities
+                |
+                v
+        Apply for Suitable Jobs
+                |
+                v
+       Track Application Status
+                |
+                v
+          Attend Interviews
 ```
 
 ---
 
 ## ⚙️ Installation & Setup
+
+Follow these steps to run PlacePro on your local machine.
 
 ### 1. Clone the Repository
 
@@ -135,7 +146,7 @@ python -m venv venv
 
 ### 4. Activate the Environment
 
-Windows:
+**Windows:**
 
 ```bash
 venv\Scripts\activate
@@ -149,9 +160,14 @@ pip install -r requirements.txt
 
 ### 6. Configure Environment Variables
 
-Create a `.env` file in the project root and configure the required environment variables, including database and API credentials.
+Create a `.env` file in the project root and configure the required environment variables, including:
 
-Never commit your `.env` file or private credentials to GitHub.
+- Django Secret Key
+- Database Connection
+- Google Gemini API Key
+- Cloudinary Credentials
+
+Use your own credentials. Never upload your `.env` file or private credentials to GitHub.
 
 ### 7. Run Database Migrations
 
@@ -165,7 +181,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Open your browser:
+### 9. Open in Browser
 
 ```text
 http://127.0.0.1:8000/
@@ -188,25 +204,30 @@ http://127.0.0.1:8000/
 
 - Advanced AI-powered career guidance.
 - Enhanced placement analytics.
-- Improved interview preparation.
+- Improved interview preparation tools.
 - Smarter recruitment insights.
+- Additional placement automation.
 
 ---
 
 ## 👩‍💻 Developer
 
-**Bavana N**
+### Bavana N
 
-Computer Science and Engineering Student  
+Computer Science and Engineering Student
+
 Aspiring Full Stack Developer
 
-- GitHub: https://github.com/Bavana-N
-- LinkedIn: https://www.linkedin.com/in/bavana-n/
+[![GitHub](https://img.shields.io/badge/GitHub-Follow_Me-181717?style=for-the-badge&logo=github)](https://github.com/Bavana-N)
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/bavana-n/)
 
 ---
 
 <p align="center">
-  💜 <b>Built with Passion, Creativity, and Continuous Learning.</b>
-  <br/><br/>
-  ⭐ If you like this project, consider giving it a star!
+
+💜 **Built with Passion, Creativity, and Continuous Learning.**
+
+⭐ If you like this project, consider giving this repository a star!
+
 </p>
