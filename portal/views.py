@@ -474,6 +474,7 @@ def aptitude_result(request, attempt_id):
 # ---------------------------------------------------------------------------
 # PROFILE
 # ---------------------------------------------------------------------------
+
 @login_required
 def profile_view(request):
     profile_obj, created = Profile.objects.get_or_create(
@@ -486,9 +487,20 @@ def profile_view(request):
             request.FILES,
             instance=profile_obj
         )
+
         if form.is_valid():
-            form.save()
-            messages.success(request, "Your profile has been updated successfully!")
+            profile = form.save(commit=False)
+
+            # Avoid saving uploaded files to Vercel filesystem
+            profile.resume = None
+            profile.profile_picture = None
+
+            profile.save()
+
+            messages.success(
+                request,
+                "Your profile details have been updated successfully!"
+            )
             return redirect('profile')
         else:
             messages.error(request, "Please correct the errors below.")
@@ -499,6 +511,7 @@ def profile_view(request):
         'form': form,
         'profile': profile_obj,
     })
+
 
 
 # ---------------------------------------------------------------------------
