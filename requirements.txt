@@ -7,4 +7,4 @@ python-docx
 google-genai
 python-dotenv
 psycopg[binary]>=3.2,<4
-
+django-cloudinary-storage==0.3.0

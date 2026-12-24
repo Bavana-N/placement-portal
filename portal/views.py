@@ -489,13 +489,7 @@ def profile_view(request):
         )
 
         if form.is_valid():
-            profile = form.save(commit=False)
-
-            # Avoid saving uploaded files to Vercel filesystem
-            profile.resume = None
-            profile.profile_picture = None
-
-            profile.save()
+            form.save()
 
             messages.success(
                 request,
